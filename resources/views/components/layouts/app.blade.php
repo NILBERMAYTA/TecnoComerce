@@ -32,7 +32,6 @@
             'label' => 'Base',
             'items' => [
                 ['route' => 'dashboard', 'label' => 'Dashboard', 'icon' => 'home'],
-                ['route' => 'perfil', 'label' => 'Mi perfil', 'icon' => 'user'],
             ],
         ],
         [
@@ -47,8 +46,10 @@
             'items' => [
                 ['route' => 'productos.index', 'label' => 'Productos', 'icon' => 'box', 'permission' => 'productos.ver'],
                 ['route' => 'compras.index', 'label' => 'Compras', 'icon' => 'cart', 'permission' => 'compras.ver'],
+                ['route' => 'cuentas-por-pagar.index', 'label' => 'Ctas por pagar', 'icon' => 'wallet', 'permission' => 'compras.ver'],
                 ['route' => 'proveedores.index', 'label' => 'Proveedores', 'icon' => 'truck', 'permission' => 'proveedores.ver'],
                 ['route' => 'inventario.index', 'label' => 'Inventario', 'icon' => 'layers', 'permission' => 'inventario.ver'],
+                ['route' => 'prestamos-inventario.index', 'label' => 'Prestamos', 'icon' => 'report', 'permission' => 'inventario.ver'],
                 ['route' => 'clientes.index', 'label' => 'Clientes', 'icon' => 'group', 'permission' => 'clientes.ver'],
                 ['route' => 'ventas.index', 'label' => 'Ventas', 'icon' => 'chart', 'permission' => 'ventas.ver'],
                 ['route' => 'celulares.index', 'label' => 'Celulares', 'icon' => 'device', 'permission' => 'celulares.ver'],
@@ -58,7 +59,9 @@
         [
             'label' => 'Control',
             'items' => [
+                ['route' => 'comisiones.index', 'label' => 'Comisiones', 'icon' => 'percent', 'permission' => 'reportes.ver'],
                 ['route' => 'reportes.index', 'label' => 'Reportes', 'icon' => 'report', 'permission' => 'reportes.ver'],
+                ['route' => 'auditoria.index', 'label' => 'Auditoria', 'icon' => 'shield', 'permission' => 'reportes.ver'],
                 ['route' => 'reglas-comision.index', 'label' => 'Reglas comision', 'icon' => 'percent', 'permission' => 'configuracion.gestionar'],
                 ['route' => 'configuracion.index', 'label' => 'Configuracion', 'icon' => 'settings', 'permission' => 'configuracion.gestionar'],
             ],
@@ -122,7 +125,7 @@
                 <div class="flex min-h-screen flex-col">
                     <header class="sticky top-0 z-30 px-3 pt-3 lg:px-5 lg:pt-5">
                         <div class="navbar rounded-[1.75rem] border border-base-300/70 bg-base-100/80 px-4 shadow-[0_12px_40px_-22px_rgba(15,23,42,0.35)] backdrop-blur xl:px-5">
-                            <div class="navbar-start gap-2 sm:gap-3">
+                            <div class="navbar-start flex-none gap-2 sm:gap-3">
                                 <label for="app-sidebar" aria-label="open sidebar" class="btn btn-square btn-ghost rounded-2xl drawer-button">
                                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round" stroke-width="2" fill="none" stroke="currentColor" class="size-5">
                                         <path d="M4 4m0 2a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2z"></path>
@@ -137,17 +140,7 @@
                                 </div>
                             </div>
 
-                            <div class="navbar-center hidden flex-1 px-4 lg:flex xl:px-6">
-                                <label class="input w-full max-w-md rounded-2xl border-base-300 bg-base-200/70">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="size-4 opacity-60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.35-4.35" />
-                                        <circle cx="11" cy="11" r="6" />
-                                    </svg>
-                                    <input type="text" placeholder="Buscar modulos, clientes o productos" />
-                                </label>
-                            </div>
-
-                            <div class="navbar-end gap-2 sm:gap-3">
+                            <div class="navbar-end flex-none gap-2 sm:gap-3">
                                 <div class="hidden xl:block">
                                     <div class="badge badge-outline badge-lg border-primary/30 bg-primary/8 px-4 py-4 text-primary">
                                         {{ $user->getRoleNames()->implode(', ') ?: 'Sin rol' }}
@@ -165,7 +158,7 @@
                                         </div>
                                     </div>
 
-                                    <div tabindex="0" class="dropdown-content z-20 mt-3 w-80 rounded-[1.5rem] border border-base-300/80 bg-base-100 p-2 shadow-2xl">
+                                    <div tabindex="0" class="dropdown-content z-20 mt-3 w-[calc(100vw-1rem)] max-w-80 rounded-[1.5rem] border border-base-300/80 bg-base-100 p-2 shadow-2xl sm:w-80">
                                         <div class="flex items-center justify-between px-3 py-2">
                                             <div>
                                                 <p class="text-sm font-semibold">Notificaciones</p>
@@ -274,45 +267,19 @@
                 </div>
             </div>
 
-            <div class="drawer-side is-drawer-close:overflow-visible">
+            <div class="drawer-side z-40 is-drawer-close:overflow-visible lg:z-auto">
                 <label for="app-sidebar" aria-label="close sidebar" class="drawer-overlay"></label>
 
                 <aside class="border-r border-white/8 bg-neutral text-neutral-content shadow-2xl shadow-neutral/35 is-drawer-close:w-20 is-drawer-open:w-80 transition-[width] duration-300">
                     <div class="flex min-h-full flex-col">
                         <div class="border-b border-white/8 px-4 py-4">
-                            <div class="flex items-center gap-3">
-                                <div class="avatar avatar-placeholder">
-                                    <div class="size-14 overflow-hidden rounded-2xl bg-primary text-primary-content shadow-lg shadow-primary/25">
-                                        <span class="text-xl font-black">TN</span>
-                                    </div>
+                            <div class="flex items-center justify-center gap-3">
+                                <div class="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-white/5 p-2 shadow-lg shadow-primary/15 is-drawer-open:hidden">
+                                    <img src="{{ asset('build/assets/logo.png') }}" alt="TecNova" class="h-full w-full object-contain" />
                                 </div>
 
-                                <div class="is-drawer-close:hidden transition duration-300">
-                                    <p class="text-2xl font-black tracking-tight text-white">TecNova</p>
-                                    <p class="text-sm text-neutral-content/60">Infraestructura base del sistema</p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="px-3 py-4">
-                            <div class="rounded-3xl border border-white/8 bg-white/4 px-3 py-3 is-drawer-close:hidden transition duration-300">
-                                <p class="text-[0.68rem] uppercase tracking-[0.28em] text-neutral-content/45">Sesion activa</p>
-                                <div class="mt-3 flex items-center gap-3">
-                                    <div class="avatar">
-                                        <div class="size-10 overflow-hidden rounded-2xl bg-white/10 text-white">
-                                            @if ($user->foto_perfil_url)
-                                                <img src="{{ $user->foto_perfil_url }}" alt="{{ $user->name }}" class="h-full w-full object-cover" />
-                                            @else
-                                                <div class="flex h-full items-center justify-center">
-                                                    <span class="text-sm font-bold">{{ $user->initials() }}</span>
-                                                </div>
-                                            @endif
-                                        </div>
-                                    </div>
-                                    <div class="min-w-0">
-                                        <p class="truncate font-semibold text-white">{{ $user->name }}</p>
-                                        <p class="truncate text-xs text-neutral-content/55">{{ $user->getRoleNames()->implode(', ') ?: 'Sin rol' }}</p>
-                                    </div>
+                                <div class="is-drawer-close:hidden flex w-full justify-center transition duration-300">
+                                    <img src="{{ asset('build/assets/logo.png') }}" alt="TecNova" class="h-28 w-auto max-w-full object-contain" />
                                 </div>
                             </div>
                         </div>

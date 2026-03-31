@@ -25,14 +25,14 @@ class AvatarUploader extends Component
         $this->user->refresh();
 
         $this->reset('avatar');
-        session()->flash('status', 'Foto de perfil actualizada correctamente.');
+        $this->dispatch('toast', message: 'Foto de perfil actualizada correctamente.', type: 'success');
     }
 
     public function remove(MediaStorageService $mediaStorage): void
     {
         $mediaStorage->deleteUserAvatar($this->user);
         $this->user->refresh();
-        session()->flash('status', 'Foto de perfil eliminada correctamente.');
+        $this->dispatch('toast', message: 'Foto de perfil eliminada correctamente.', type: 'success');
     }
 
     public function render()

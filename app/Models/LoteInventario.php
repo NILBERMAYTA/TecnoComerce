@@ -54,4 +54,14 @@ class LoteInventario extends Model
     {
         return $this->hasMany(CelularUnidad::class, 'lote_id');
     }
+
+    public function movimientos(): HasMany
+    {
+        return $this->hasMany(MovimientoInventario::class, 'lote_id');
+    }
+
+    public function ajustes(): HasMany
+    {
+        return $this->hasMany(AjusteInventario::class, 'lote_id');
+    }
 }

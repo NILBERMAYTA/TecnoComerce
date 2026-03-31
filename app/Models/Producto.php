@@ -59,4 +59,24 @@ class Producto extends Model
     {
         return $this->hasMany(CelularUnidad::class, 'producto_id');
     }
+
+    public function movimientosInventario(): HasMany
+    {
+        return $this->hasMany(MovimientoInventario::class, 'producto_id');
+    }
+
+    public function ajustesInventario(): HasMany
+    {
+        return $this->hasMany(AjusteInventario::class, 'producto_id');
+    }
+
+    public function conteosInventario(): HasMany
+    {
+        return $this->hasMany(ConteoInventarioDetalle::class, 'producto_id');
+    }
+
+    public function prestamosInventarioDetalles(): HasMany
+    {
+        return $this->hasMany(PrestamoInventarioDetalle::class, 'producto_id');
+    }
 }

@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class Compra extends Model
 {
@@ -54,5 +55,10 @@ class Compra extends Model
     public function detalles(): HasMany
     {
         return $this->hasMany(CompraDetalle::class, 'compra_id');
+    }
+
+    public function cuentaPorPagar(): HasOne
+    {
+        return $this->hasOne(CuentaPorPagar::class, 'compra_id');
     }
 }

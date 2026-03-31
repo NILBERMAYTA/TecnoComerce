@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Str;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Spatie\Permission\Traits\HasRoles;
 
 #[Fillable([
@@ -53,5 +54,20 @@ class User extends Authenticatable
             ->take(2)
             ->map(fn ($word) => Str::substr($word, 0, 1))
             ->implode('');
+    }
+
+    public function ventas(): HasMany
+    {
+        return $this->hasMany(Venta::class, 'vendedor_id');
+    }
+
+    public function comisionesVendedor(): HasMany
+    {
+        return $this->hasMany(ComisionVendedor::class, 'vendedor_id');
+    }
+
+    public function auditoriaEventos(): HasMany
+    {
+        return $this->hasMany(AuditoriaEvento::class, 'usuario_id');
     }
 }

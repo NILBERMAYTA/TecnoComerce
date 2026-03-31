@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class ReglaComision extends Model
 {
@@ -23,5 +24,10 @@ class ReglaComision extends Model
             'vigencia_hasta' => 'date',
             'activa' => 'boolean',
         ];
+    }
+
+    public function comisiones(): HasMany
+    {
+        return $this->hasMany(ComisionVendedor::class, 'regla_comision_id');
     }
 }

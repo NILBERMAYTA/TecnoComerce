@@ -34,6 +34,7 @@ Route::middleware('auth')->group(function () {
 
     Route::middleware('permission:compras.ver')->group(function () {
         Route::view('/compras', 'system.compras')->name('compras.index');
+        Route::view('/cuentas-por-pagar', 'system.cuentas-por-pagar')->name('cuentas-por-pagar.index');
     });
 
     Route::middleware('permission:proveedores.ver')->group(function () {
@@ -42,6 +43,7 @@ Route::middleware('auth')->group(function () {
 
     Route::middleware('permission:inventario.ver')->group(function () {
         Route::view('/inventario', 'system.inventario')->name('inventario.index');
+        Route::view('/prestamos-inventario', 'system.prestamos-inventario')->name('prestamos-inventario.index');
     });
 
     Route::middleware('permission:clientes.ver')->group(function () {
@@ -49,12 +51,7 @@ Route::middleware('auth')->group(function () {
     });
 
     Route::middleware('permission:ventas.ver')->group(function () {
-        Route::view('/ventas', 'system.module', [
-            'title' => 'Ventas',
-            'subtitle' => 'Registro de ventas, pagos y trazabilidad comercial.',
-            'badge' => 'CRUD fase 1',
-            'highlights' => ['Venta y detalle', 'Pagos', 'Comisiones'],
-        ])->name('ventas.index');
+        Route::view('/ventas', 'system.ventas')->name('ventas.index');
     });
 
     Route::middleware('permission:celulares.ver')->group(function () {
@@ -62,21 +59,13 @@ Route::middleware('auth')->group(function () {
     });
 
     Route::middleware('permission:caja.movimientos.ver')->group(function () {
-        Route::view('/caja', 'system.module', [
-            'title' => 'Caja',
-            'subtitle' => 'Aperturas, cierres y movimientos de caja por usuario.',
-            'badge' => 'CRUD fase 1',
-            'highlights' => ['Aperturas', 'Movimientos', 'Control diario'],
-        ])->name('caja.index');
+        Route::view('/caja', 'system.caja')->name('caja.index');
     });
 
     Route::middleware('permission:reportes.ver')->group(function () {
-        Route::view('/reportes', 'system.module', [
-            'title' => 'Reportes',
-            'subtitle' => 'Reportes administrativos y operativos del sistema.',
-            'badge' => 'Fase 0',
-            'highlights' => ['Ventas', 'Inventario', 'Compras y caja'],
-        ])->name('reportes.index');
+        Route::view('/comisiones', 'system.comisiones')->name('comisiones.index');
+        Route::view('/reportes', 'system.reportes')->name('reportes.index');
+        Route::view('/auditoria', 'system.auditoria')->name('auditoria.index');
     });
 
     Route::middleware('permission:configuracion.gestionar')->group(function () {
