@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+@source "../views";
+@source "../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php";
+
+@plugin "daisyui" {
+    themes: tecnova --default, business --prefersdark;
+}
+
+@plugin "daisyui/theme" {
+    name: "tecnova";
+    default: true;
+    prefersdark: false;
+    color-scheme: light;
+
+    --color-base-100: oklch(98% 0.01 95);
+    --color-base-200: oklch(95% 0.02 95);
+    --color-base-300: oklch(90% 0.03 95);
+    --color-base-content: oklch(25% 0.03 245);
+    --color-primary: oklch(55% 0.19 245);
+    --color-primary-content: oklch(98% 0.01 245);
+    --color-secondary: oklch(64% 0.18 175);
+    --color-secondary-content: oklch(98% 0.01 175);
+    --color-accent: oklch(72% 0.19 55);
+    --color-accent-content: oklch(20% 0.03 55);
+    --color-neutral: oklch(28% 0.03 250);
+    --color-neutral-content: oklch(96% 0.01 250);
+    --color-info: oklch(74% 0.13 225);
+    --color-info-content: oklch(18% 0.03 225);
+    --color-success: oklch(73% 0.16 155);
+    --color-success-content: oklch(18% 0.03 155);
+    --color-warning: oklch(83% 0.16 84);
+    --color-warning-content: oklch(22% 0.04 84);
+    --color-error: oklch(63% 0.23 28);
+    --color-error-content: oklch(98% 0.01 28);
+
+    --radius-selector: 1rem;
+    --radius-field: 0.5rem;
+    --radius-box: 1rem;
+
+    --size-selector: 0.25rem;
+    --size-field: 0.25rem;
+
+    --border: 1px;
+
+    --depth: 1;
+    --noise: 0;
+}
+
+@layer components {
+    [data-theme="business"] .card,
+    [data-theme="business"] .stats,
+    [data-theme="business"] .navbar,
+    [data-theme="business"] .modal-box,
+    [data-theme="business"] .dropdown-content,
+    [data-theme="business"] .menu,
+    [data-theme="business"] .alert,
+    [data-theme="business"] .table,
+    [data-theme="business"] .join,
+    [data-theme="business"] .steps {
+        border-radius: 1.5rem;
+    }
+
+    [data-theme="business"] .btn,
+    [data-theme="business"] .input,
+    [data-theme="business"] .select,
+    [data-theme="business"] .textarea,
+    [data-theme="business"] .file-input {
+        border-radius: 1rem;
+    }
+
+    [data-theme="business"] .checkbox,
+    [data-theme="business"] .radio,
+    [data-theme="business"] .toggle,
+    [data-theme="business"] .badge {
+        border-radius: 9999px;
+    }
+
+    [data-theme="business"] .card,
+    [data-theme="business"] .stats,
+    [data-theme="business"] .navbar,
+    [data-theme="business"] .dropdown-content,
+    [data-theme="business"] .modal-box,
+    [data-theme="business"] .table,
+    [data-theme="business"] .input,
+    [data-theme="business"] .select,
+    [data-theme="business"] .textarea,
+    [data-theme="business"] .file-input {
+        border-color: color-mix(in oklab, currentColor 8%, transparent);
+    }
+
+    .barcode-scanner-frame {
+        border: 2px solid color-mix(in oklab, var(--color-accent) 82%, white 18%);
+        box-shadow: 0 0 0 999px rgba(15, 23, 42, 0.34);
+        position: relative;
+    }
+
+    .barcode-scanner-frame::after {
+        content: "";
+        position: absolute;
+        inset-inline: 8%;
+        top: 50%;
+        height: 2px;
+        background: color-mix(in oklab, var(--color-accent) 88%, white 12%);
+        box-shadow: 0 0 18px color-mix(in oklab, var(--color-accent) 70%, transparent);
+        transform: translateY(-50%);
+    }
+}

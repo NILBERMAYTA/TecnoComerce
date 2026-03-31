@@ -1,0 +1,495 @@
+import { BarcodeFormat, BrowserMultiFormatReader } from '@zxing/browser';
+
+const STORAGE_KEY = 'tecnova-theme';
+const SIDEBAR_STORAGE_KEY = 'tecnova-sidebar-expanded';
+const DEFAULT_THEME = 'tecnova';
+const AVATAR_INPUT_SELECTOR = 'input[data-avatar-input]';
+const BARCODE_INPUT_SELECTOR = 'input[data-barcode-input]';
+const BARCODE_TRIGGER_SELECTOR = '[data-barcode-scan-trigger]';
+const BARCODE_MODAL_SELECTOR = '[data-barcode-scanner]';
+const BARCODE_VIDEO_SELECTOR = '[data-barcode-video]';
+const BARCODE_STATUS_SELECTOR = '[data-barcode-status]';
+const BARCODE_CLOSE_SELECTOR = '[data-barcode-close]';
+const SIDEBAR_SELECTOR = '#app-sidebar';
+const DESKTOP_MEDIA_QUERY = '(min-width: 1024px)';
+const AVATAR_SIZE = 512;
+const TOAST_CLASSES = {
+    success: 'alert-success',
+    error: 'alert-error',
+    warning: 'alert-warning',
+    info: 'alert-info',
+};
+
+const resolveTheme = () => {
+    const savedTheme = window.localStorage.getItem(STORAGE_KEY);
+
+    return savedTheme || DEFAULT_THEME;
+};
+
+const applyTheme = (theme) => {
+    const nextTheme = theme || DEFAULT_THEME;
+
+    document.documentElement.setAttribute('data-theme', nextTheme);
+    window.localStorage.setItem(STORAGE_KEY, nextTheme);
+
+    document.querySelectorAll('.theme-controller').forEach((input) => {
+        input.checked = input.value === nextTheme;
+    });
+
+    document.querySelectorAll('.theme-toggle').forEach((input) => {
+        input.checked = nextTheme === 'tecnova';
+    });
+};
+
+const resolveSidebarState = () => {
+    if (! window.matchMedia(DESKTOP_MEDIA_QUERY).matches) {
+        return false;
+    }
+
+    const savedState = window.localStorage.getItem(SIDEBAR_STORAGE_KEY);
+
+    if (savedState === 'true') {
+        return true;
+    }
+
+    if (savedState === 'false') {
+        return false;
+    }
+
+    return true;
+};
+
+const applySidebarState = (expanded) => {
+    const sidebarToggle = document.querySelector(SIDEBAR_SELECTOR);
+
+    if (! (sidebarToggle instanceof HTMLInputElement)) {
+        return;
+    }
+
+    const isDesktop = window.matchMedia(DESKTOP_MEDIA_QUERY).matches;
+    const nextExpanded = Boolean(expanded);
+
+    sidebarToggle.checked = nextExpanded;
+
+    if (isDesktop) {
+        window.localStorage.setItem(SIDEBAR_STORAGE_KEY, nextExpanded ? 'true' : 'false');
+    }
+};
+
+const normalizeAvatarFile = (file) => new Promise((resolve) => {
+    if (! file || ! file.type.startsWith('image/')) {
+        resolve(file);
+
+        return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = () => {
+        const image = new Image();
+
+        image.onload = () => {
+            const canvas = document.createElement('canvas');
+            const context = canvas.getContext('2d');
+
+            if (! context) {
+                resolve(file);
+
+                return;
+            }
+
+            const sourceSide = Math.min(image.width, image.height);
+            const sourceX = (image.width - sourceSide) / 2;
+            const sourceY = (image.height - sourceSide) / 2;
+
+            canvas.width = AVATAR_SIZE;
+            canvas.height = AVATAR_SIZE;
+
+            context.drawImage(
+                image,
+                sourceX,
+                sourceY,
+                sourceSide,
+                sourceSide,
+                0,
+                0,
+                AVATAR_SIZE,
+                AVATAR_SIZE,
+            );
+
+            const outputType = file.type === 'image/png' ? 'image/png' : 'image/jpeg';
+            const extension = outputType === 'image/png' ? 'png' : 'jpg';
+
+            canvas.toBlob((blob) => {
+                if (! blob) {
+                    resolve(file);
+
+                    return;
+                }
+
+                const baseName = file.name.replace(/\.[^.]+$/, '') || 'avatar';
+
+                resolve(new File([blob], `${baseName}.${extension}`, {
+                    type: outputType,
+                    lastModified: Date.now(),
+                }));
+            }, outputType, 0.9);
+        };
+
+        image.onerror = () => resolve(file);
+        image.src = reader.result;
+    };
+
+    reader.onerror = () => resolve(file);
+    reader.readAsDataURL(file);
+});
+
+const dismissToast = (toast) => {
+    window.setTimeout(() => {
+        toast.classList.add('translate-y-3', 'opacity-0');
+
+        window.setTimeout(() => {
+            const container = toast.closest('[data-toast-container]');
+
+            toast.remove();
+
+            if (container && ! container.querySelector('[data-toast]')) {
+                container.remove();
+            }
+        }, 300);
+    }, 5000);
+};
+
+const ensureToastContainer = () => {
+    let container = document.querySelector('[data-toast-container]');
+
+    if (! container) {
+        container = document.createElement('div');
+        container.className = 'toast toast-bottom toast-end z-[100]';
+        container.dataset.toastContainer = 'true';
+        document.body.append(container);
+    }
+
+    return container;
+};
+
+const showToast = ({ message, type = 'success' }) => {
+    if (! message) {
+        return;
+    }
+
+    const container = ensureToastContainer();
+    const toast = document.createElement('div');
+
+    toast.setAttribute('role', 'alert');
+    toast.dataset.toast = 'true';
+    toast.className = `alert ${TOAST_CLASSES[type] || TOAST_CLASSES.success} translate-y-0 opacity-100 shadow-lg transition-all duration-300`;
+    toast.innerHTML = `<span>${message}</span>`;
+
+    container.append(toast);
+    dismissToast(toast);
+};
+
+let barcodeScannerState = {
+    detector: null,
+    controls: null,
+    reader: null,
+    input: null,
+    modal: null,
+    stream: null,
+    frameRequest: null,
+    active: false,
+};
+
+const setBarcodeStatus = (modal, message) => {
+    const status = modal?.querySelector(BARCODE_STATUS_SELECTOR);
+
+    if (status) {
+        status.textContent = message;
+    }
+};
+
+const stopBarcodeScanner = () => {
+    if (barcodeScannerState.frameRequest) {
+        window.cancelAnimationFrame(barcodeScannerState.frameRequest);
+    }
+
+    if (barcodeScannerState.controls?.stop) {
+        barcodeScannerState.controls.stop();
+    }
+
+    if (barcodeScannerState.stream) {
+        barcodeScannerState.stream.getTracks().forEach((track) => track.stop());
+    }
+
+    const video = barcodeScannerState.modal?.querySelector(BARCODE_VIDEO_SELECTOR);
+
+    if (video instanceof HTMLVideoElement) {
+        video.pause();
+        video.srcObject = null;
+    }
+
+    barcodeScannerState = {
+        detector: null,
+        controls: null,
+        reader: null,
+        input: null,
+        modal: null,
+        stream: null,
+        frameRequest: null,
+        active: false,
+    };
+};
+
+const applyBarcodeValue = (input, value) => {
+    if (! (input instanceof HTMLInputElement) || ! value) {
+        return;
+    }
+
+    input.value = value;
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+    input.dispatchEvent(new Event('change', { bubbles: true }));
+};
+
+const scanBarcodeFrame = async () => {
+    const { active, detector, modal, input } = barcodeScannerState;
+    const video = modal?.querySelector(BARCODE_VIDEO_SELECTOR);
+
+    if (! active || ! detector || ! (video instanceof HTMLVideoElement)) {
+        return;
+    }
+
+    if (video.readyState >= HTMLMediaElement.HAVE_ENOUGH_DATA) {
+        try {
+            const barcodes = await detector.detect(video);
+
+            if (barcodes.length > 0 && barcodes[0].rawValue) {
+                applyBarcodeValue(input, barcodes[0].rawValue);
+                setBarcodeStatus(modal, `Codigo detectado: ${barcodes[0].rawValue}`);
+                showToast({ message: 'Codigo de barras detectado.', type: 'success' });
+                modal.close();
+                stopBarcodeScanner();
+
+                return;
+            }
+        } catch {
+            setBarcodeStatus(modal, 'No se pudo analizar la imagen de la camara.');
+        }
+    }
+
+    barcodeScannerState.frameRequest = window.requestAnimationFrame(scanBarcodeFrame);
+};
+
+const startBarcodeScanner = async (input) => {
+    const modal = input.closest('fieldset')?.querySelector(BARCODE_MODAL_SELECTOR);
+
+    if (! (modal instanceof HTMLDialogElement)) {
+        return;
+    }
+
+    stopBarcodeScanner();
+
+    try {
+        const video = modal.querySelector(BARCODE_VIDEO_SELECTOR);
+
+        if (! (video instanceof HTMLVideoElement)) {
+            return;
+        }
+
+        modal.showModal();
+        setBarcodeStatus(modal, 'Buscando codigo de barras...');
+
+        if ('BarcodeDetector' in window) {
+            const detector = new window.BarcodeDetector({
+                formats: ['ean_13', 'ean_8', 'upc_a', 'upc_e', 'code_128', 'code_39', 'qr_code'],
+            });
+
+            const stream = await navigator.mediaDevices.getUserMedia({
+                video: {
+                    facingMode: { ideal: 'environment' },
+                },
+                audio: false,
+            });
+
+            barcodeScannerState = {
+                detector,
+                controls: null,
+                reader: null,
+                input,
+                modal,
+                stream,
+                frameRequest: null,
+                active: true,
+            };
+
+            video.srcObject = stream;
+            await video.play();
+            barcodeScannerState.frameRequest = window.requestAnimationFrame(scanBarcodeFrame);
+
+            return;
+        }
+
+        const reader = new BrowserMultiFormatReader(undefined, {
+            delayBetweenScanAttempts: 200,
+            delayBetweenScanSuccess: 500,
+        });
+
+        reader.possibleFormats = [
+            BarcodeFormat.EAN_13,
+            BarcodeFormat.EAN_8,
+            BarcodeFormat.UPC_A,
+            BarcodeFormat.UPC_E,
+            BarcodeFormat.CODE_128,
+            BarcodeFormat.CODE_39,
+            BarcodeFormat.QR_CODE,
+        ];
+
+        barcodeScannerState = {
+            detector: null,
+            controls: null,
+            reader,
+            input,
+            modal,
+            stream: null,
+            frameRequest: null,
+            active: true,
+        };
+
+        const controls = await reader.decodeFromVideoDevice(undefined, video, (result, error, foundControls) => {
+            if (! barcodeScannerState.active) {
+                return;
+            }
+
+            if (foundControls && ! barcodeScannerState.controls) {
+                barcodeScannerState.controls = foundControls;
+            }
+
+            if (result?.getText()) {
+                const value = result.getText();
+
+                applyBarcodeValue(input, value);
+                setBarcodeStatus(modal, `Codigo detectado: ${value}`);
+                showToast({ message: 'Codigo de barras detectado.', type: 'success' });
+                modal.close();
+                stopBarcodeScanner();
+
+                return;
+            }
+
+            if (error?.name === 'NotAllowedError') {
+                setBarcodeStatus(modal, 'No se concedio permiso para usar la camara.');
+            }
+        });
+
+        barcodeScannerState.controls = controls;
+    } catch (error) {
+        const denied = error instanceof DOMException && ['NotAllowedError', 'PermissionDeniedError'].includes(error.name);
+        const message = denied
+            ? 'No se concedio permiso para usar la camara.'
+            : 'No se pudo iniciar la camara para escanear.';
+
+        setBarcodeStatus(modal, message);
+        modal.showModal();
+        showToast({ message, type: 'error' });
+        stopBarcodeScanner();
+    }
+};
+
+document.addEventListener('DOMContentLoaded', () => {
+    applyTheme(resolveTheme());
+    applySidebarState(resolveSidebarState());
+
+    document.querySelectorAll('.theme-controller').forEach((input) => {
+        input.addEventListener('change', (event) => {
+            if (! event.target.checked) {
+                return;
+            }
+
+            applyTheme(event.target.value);
+        });
+    });
+
+    document.querySelectorAll('.theme-toggle').forEach((input) => {
+        input.addEventListener('change', (event) => {
+            applyTheme(event.target.checked ? 'tecnova' : 'business');
+        });
+    });
+
+    const sidebarToggle = document.querySelector(SIDEBAR_SELECTOR);
+
+    if (sidebarToggle instanceof HTMLInputElement) {
+        sidebarToggle.addEventListener('change', (event) => {
+            applySidebarState(event.target.checked);
+        });
+    }
+
+    document.addEventListener('click', (event) => {
+        const trigger = event.target.closest(BARCODE_TRIGGER_SELECTOR);
+
+        if (trigger instanceof HTMLElement) {
+            const input = trigger.parentElement?.querySelector(BARCODE_INPUT_SELECTOR);
+
+            if (input instanceof HTMLInputElement) {
+                startBarcodeScanner(input);
+            }
+
+            return;
+        }
+
+        const closeButton = event.target.closest(BARCODE_CLOSE_SELECTOR);
+
+        if (closeButton instanceof HTMLElement) {
+            const modal = closeButton.closest(BARCODE_MODAL_SELECTOR);
+
+            if (modal instanceof HTMLDialogElement) {
+                modal.close();
+                stopBarcodeScanner();
+            }
+        }
+    });
+
+    document.querySelectorAll(BARCODE_MODAL_SELECTOR).forEach((modal) => {
+        if (! (modal instanceof HTMLDialogElement)) {
+            return;
+        }
+
+        modal.addEventListener('close', () => {
+            stopBarcodeScanner();
+        });
+    });
+
+    document.addEventListener('change', async (event) => {
+        const input = event.target;
+
+        if (! (input instanceof HTMLInputElement) || ! input.matches(AVATAR_INPUT_SELECTOR) || ! input.files?.length) {
+            return;
+        }
+
+        if (input.dataset.avatarNormalized === 'true') {
+            input.dataset.avatarNormalized = 'false';
+
+            return;
+        }
+
+        event.stopImmediatePropagation();
+
+        const normalizedFile = await normalizeAvatarFile(input.files[0]);
+        const files = new DataTransfer();
+
+        files.items.add(normalizedFile);
+        input.files = files.files;
+        input.dataset.avatarNormalized = 'true';
+        input.dispatchEvent(new Event('change', { bubbles: true }));
+    }, true);
+
+    document.querySelectorAll('[data-toast]').forEach((toast) => {
+        dismissToast(toast);
+    });
+
+    document.addEventListener('toast', (event) => {
+        showToast({
+            message: event.detail?.message,
+            type: event.detail?.type,
+        });
+    });
+});
