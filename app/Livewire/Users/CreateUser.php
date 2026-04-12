@@ -34,8 +34,6 @@ class CreateUser extends Component
 
     public function mount(): void
     {
-        abort_unless(auth()->user()?->hasRole('Super Admin'), 403);
-
         $this->role = (string) Role::query()->orderBy('name')->value('name');
     }
 

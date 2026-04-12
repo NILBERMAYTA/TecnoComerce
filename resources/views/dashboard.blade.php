@@ -49,7 +49,7 @@
                         <h3 class="card-title">Sidebar y topbar</h3>
                         <p class="text-base-content/65">El sistema ya tiene estructura global reutilizable para todos los modulos.</p>
                         <div class="card-actions justify-start">
-                            <a href="{{ route('perfil') }}" class="btn btn-secondary btn-sm">Ir a perfil</a>
+                            <a href="{{ route('perfil') }}" wire:navigate class="btn btn-secondary btn-sm">Ir a perfil</a>
                         </div>
                     </div>
                 </div>
@@ -61,7 +61,7 @@
                         <p class="text-base-content/65">Usuarios y productos ya tienen base para guardar objetos en storage y solo metadata en BD.</p>
                         <div class="card-actions justify-start">
                             @can('productos.ver')
-                                <a href="{{ route('productos.index') }}" class="btn btn-accent btn-sm">Ir a productos</a>
+                                <a href="{{ route('productos.index') }}" wire:navigate class="btn btn-accent btn-sm">Ir a productos</a>
                             @endcan
                         </div>
                     </div>
@@ -103,19 +103,19 @@
                     <h2 class="card-title">Accesos rapidos</h2>
                     <div class="flex flex-wrap gap-3">
                         @can('usuarios.ver')
-                            <a href="{{ route('usuarios.index') }}" class="btn btn-outline btn-sm">Usuarios</a>
+                            <a href="{{ route('usuarios.index') }}" wire:navigate class="btn btn-outline btn-sm">Usuarios</a>
                         @endcan
                         @can('productos.ver')
-                            <a href="{{ route('productos.index') }}" class="btn btn-outline btn-sm">Productos</a>
+                            <a href="{{ route('productos.index') }}" wire:navigate class="btn btn-outline btn-sm">Productos</a>
                         @endcan
                         @can('compras.ver')
-                            <a href="{{ route('compras.index') }}" class="btn btn-outline btn-sm">Compras</a>
+                            <a href="{{ route('compras.index') }}" wire:navigate class="btn btn-outline btn-sm">Compras</a>
                         @endcan
                         @can('ventas.ver')
-                            <a href="{{ route('ventas.index') }}" class="btn btn-outline btn-sm">Ventas</a>
+                            <a href="{{ route('ventas.index') }}" wire:navigate class="btn btn-outline btn-sm">Ventas</a>
                         @endcan
                         @can('reportes.ver')
-                            <a href="{{ route('reportes.index') }}" class="btn btn-outline btn-sm">Reportes</a>
+                            <a href="{{ route('reportes.index') }}" wire:navigate class="btn btn-outline btn-sm">Reportes</a>
                         @endcan
                     </div>
                 </div>

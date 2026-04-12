@@ -1,95 +1,95 @@
 <div class="space-y-6">
-    <div class="grid gap-6 xl:grid-cols-[1.05fr_0.95fr]">
-        <section class="space-y-6">
-            <div class="card border border-primary/15 bg-base-100/90 shadow-xl">
-                <div class="card-body gap-5">
-                    <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-                        <div>
-                            <p class="text-xs font-semibold uppercase tracking-[0.28em] text-base-content/45">Alta</p>
-                            <h3 class="mt-2 text-2xl font-black">Datos del usuario</h3>
-                        </div>
-
-                        <a href="{{ route('usuarios.index') }}" class="btn btn-ghost w-full rounded-2xl sm:w-auto">Volver</a>
-                    </div>
-
-                    <form wire:submit="save" class="space-y-5">
-                        <div class="grid gap-4 sm:grid-cols-2">
-                            <fieldset class="fieldset">
-                                <legend class="fieldset-legend">Nombre</legend>
-                                <input wire:model.blur="name" type="text" class="input w-full @error('name') input-error @enderror" placeholder="Nombre completo" />
-                                @error('name') <p class="label text-error">{{ $message }}</p> @enderror
-                            </fieldset>
-
-                            <fieldset class="fieldset">
-                                <legend class="fieldset-legend">Email</legend>
-                                <input wire:model.blur="email" type="email" class="input w-full @error('email') input-error @enderror" placeholder="correo@tecnova.com" />
-                                @error('email') <p class="label text-error">{{ $message }}</p> @enderror
-                            </fieldset>
-                        </div>
-
-                        <div class="grid gap-4 sm:grid-cols-2">
-                            <fieldset class="fieldset">
-                                <legend class="fieldset-legend">Telefono</legend>
-                                <input wire:model.blur="telefono" type="text" class="input w-full @error('telefono') input-error @enderror" placeholder="70000001" />
-                                @error('telefono') <p class="label text-error">{{ $message }}</p> @enderror
-                            </fieldset>
-
-                            <fieldset class="fieldset">
-                                <legend class="fieldset-legend">Rol</legend>
-                                <select wire:model="role" class="select w-full @error('role') select-error @enderror">
-                                    @foreach ($roles as $roleOption)
-                                        <option value="{{ $roleOption->name }}">{{ $roleOption->nombre ?: $roleOption->name }}</option>
-                                    @endforeach
-                                </select>
-                                @error('role') <p class="label text-error">{{ $message }}</p> @enderror
-                            </fieldset>
-                        </div>
-
-                        <fieldset class="fieldset">
-                            <legend class="fieldset-legend">Descripcion</legend>
-                            <textarea wire:model.blur="descripcion" class="textarea w-full @error('descripcion') textarea-error @enderror" rows="3" placeholder="Cargo, notas internas o contexto operativo"></textarea>
-                            @error('descripcion') <p class="label text-error">{{ $message }}</p> @enderror
-                        </fieldset>
-
-                        <div class="grid gap-4 sm:grid-cols-2">
-                            <fieldset class="fieldset">
-                                <legend class="fieldset-legend">Contrasena</legend>
-                                <input wire:model="password" type="password" class="input w-full @error('password') input-error @enderror" placeholder="Minimo 8 caracteres" />
-                                @error('password') <p class="label text-error">{{ $message }}</p> @enderror
-                            </fieldset>
-
-                            <fieldset class="fieldset">
-                                <legend class="fieldset-legend">Confirmar contrasena</legend>
-                                <input wire:model="password_confirmation" type="password" class="input w-full" placeholder="Repite la contrasena" />
-                            </fieldset>
-                        </div>
-
-                        <label class="flex items-center justify-between rounded-2xl border border-base-300/70 bg-base-200/60 px-4 py-3">
-                            <div>
-                                <p class="font-medium">Usuario activo</p>
-                                <p class="text-sm text-base-content/55">Podra ingresar al sistema inmediatamente despues del alta.</p>
-                            </div>
-                            <input wire:model="activo" type="checkbox" class="toggle toggle-primary" />
-                        </label>
-
-                        <div class="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
-                            <a href="{{ route('usuarios.index') }}" class="btn btn-ghost w-full sm:w-auto">Cancelar</a>
-                            <button type="submit" class="btn btn-primary w-full sm:btn-wide sm:w-auto" wire:loading.attr="disabled">
-                                <span wire:loading.remove wire:target="save">Guardar usuario</span>
-                                <span wire:loading wire:target="save" class="loading loading-spinner loading-sm"></span>
-                            </button>
-                        </div>
-                    </form>
+    <div class="card border border-primary/15 bg-base-100 shadow-md">
+        <div class="card-body gap-5">
+            <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+                <div>
+                    <p class="text-xs font-semibold uppercase tracking-[0.28em] text-base-content/45">Alta</p>
+                    <h3 class="mt-2 text-2xl font-black">Datos del usuario</h3>
                 </div>
-            </div>
-        </section>
 
-        <aside class="space-y-6">
-            <div class="card border border-base-300/70 bg-base-100/90 shadow-xl">
-                <div class="card-body gap-5">
+                <a href="{{ route('usuarios.index') }}" wire:navigate class="btn btn-ghost w-full rounded-2xl sm:w-auto">Volver</a>
+            </div>
+
+            <form wire:submit="save" class="space-y-5">
+                <div class="grid gap-4 sm:grid-cols-2">
+                    <fieldset class="fieldset">
+                        <legend class="fieldset-legend">Nombre</legend>
+                        <input wire:model.blur="name" type="text" class="input w-full @error('name') input-error @enderror" placeholder="Nombre completo" />
+                        @error('name') <p class="label text-error">{{ $message }}</p> @enderror
+                    </fieldset>
+
+                    <fieldset class="fieldset">
+                        <legend class="fieldset-legend">Email</legend>
+                        <input wire:model.blur="email" type="email" class="input w-full @error('email') input-error @enderror" placeholder="correo@tecnova.com" />
+                        @error('email') <p class="label text-error">{{ $message }}</p> @enderror
+                    </fieldset>
+                </div>
+
+                <div class="grid gap-4 sm:grid-cols-2">
+                    <fieldset class="fieldset">
+                        <legend class="fieldset-legend">Telefono</legend>
+                        <input wire:model.blur="telefono" type="text" class="input w-full @error('telefono') input-error @enderror" placeholder="70000001" />
+                        @error('telefono') <p class="label text-error">{{ $message }}</p> @enderror
+                    </fieldset>
+
+                    <fieldset class="fieldset">
+                        <legend class="fieldset-legend">Rol</legend>
+                        <select wire:model="role" class="select w-full @error('role') select-error @enderror">
+                            @foreach ($roles as $roleOption)
+                                <option value="{{ $roleOption->name }}">{{ $roleOption->nombre ?: $roleOption->name }}</option>
+                            @endforeach
+                        </select>
+                        @error('role') <p class="label text-error">{{ $message }}</p> @enderror
+                    </fieldset>
+                </div>
+
+                <fieldset class="fieldset">
+                    <legend class="fieldset-legend">Descripcion</legend>
+                    <textarea wire:model.blur="descripcion" class="textarea w-full @error('descripcion') textarea-error @enderror" rows="3" placeholder="Cargo, notas internas o contexto operativo"></textarea>
+                    @error('descripcion') <p class="label text-error">{{ $message }}</p> @enderror
+                </fieldset>
+
+                <div class="grid gap-4 sm:grid-cols-2">
+                    <fieldset class="fieldset">
+                        <legend class="fieldset-legend">Contrasena</legend>
+                        <label class="input w-full @error('password') input-error @enderror">
+                            <input wire:model="password" type="password" class="grow" placeholder="Minimo 8 caracteres" data-password-input />
+                            <button type="button" class="btn btn-ghost btn-xs btn-circle" data-password-toggle aria-label="Mostrar contrasena">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7Z" />
+                                    <circle cx="12" cy="12" r="3" />
+                                </svg>
+                            </button>
+                        </label>
+                        @error('password') <p class="label text-error">{{ $message }}</p> @enderror
+                    </fieldset>
+
+                    <fieldset class="fieldset">
+                        <legend class="fieldset-legend">Confirmar contrasena</legend>
+                        <label class="input w-full">
+                            <input wire:model="password_confirmation" type="password" class="grow" placeholder="Repite la contrasena" data-password-input />
+                            <button type="button" class="btn btn-ghost btn-xs btn-circle" data-password-toggle aria-label="Mostrar contrasena">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7Z" />
+                                    <circle cx="12" cy="12" r="3" />
+                                </svg>
+                            </button>
+                        </label>
+                    </fieldset>
+                </div>
+
+                <label class="flex items-center justify-between rounded-2xl border border-base-300/70 bg-base-200/60 px-4 py-3">
+                    <div>
+                        <p class="font-medium">Usuario activo</p>
+                        <p class="text-sm text-base-content/55">Podra ingresar al sistema inmediatamente despues del alta.</p>
+                    </div>
+                    <input wire:model="activo" type="checkbox" class="toggle toggle-primary" />
+                </label>
+
+                <div class="rounded-[1.6rem] border border-base-300/70 bg-base-100 px-4 py-4 shadow-sm sm:px-5">
                     <div class="flex flex-col items-start gap-4 sm:flex-row sm:items-center">
                         <div class="avatar avatar-placeholder">
-                            <div class="size-24 overflow-hidden rounded-[1.8rem] bg-primary text-primary-content ring-4 ring-primary/10">
+                            <div class="size-24 overflow-hidden rounded-[1.8rem] bg-primary text-primary-content shadow-sm ring-2 ring-primary/10">
                                 @if ($avatar)
                                     <img src="{{ $avatar->temporaryUrl() }}" alt="Vista previa del avatar" class="h-full w-full object-cover" />
                                 @else
@@ -107,7 +107,7 @@
                         </div>
                     </div>
 
-                    <label class="relative block cursor-pointer rounded-[1.75rem] border-2 border-dashed border-base-300 bg-base-200/50 p-4 transition duration-300 hover:border-primary/40 hover:bg-base-200 sm:p-6">
+                    <label class="relative mt-5 block cursor-pointer rounded-[1.75rem] border-2 border-dashed border-base-300 bg-base-200/50 p-4 sm:p-6">
                         <input wire:model="avatar" type="file" data-avatar-input="true" class="absolute inset-0 z-10 h-full w-full cursor-pointer opacity-0" accept="image/*" />
                         <div class="flex flex-col items-center justify-center gap-3 text-center">
                             <div class="avatar avatar-placeholder">
@@ -126,7 +126,15 @@
                     </label>
                     @error('avatar') <p class="label text-error">{{ $message }}</p> @enderror
                 </div>
-            </div>
-        </aside>
+
+                <div class="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
+                    <a href="{{ route('usuarios.index') }}" wire:navigate class="btn btn-ghost w-full sm:w-auto">Cancelar</a>
+                    <button type="submit" class="btn btn-primary w-full sm:btn-wide sm:w-auto" wire:loading.attr="disabled">
+                        <span wire:loading.remove wire:target="save">Guardar usuario</span>
+                        <span wire:loading wire:target="save" class="loading loading-spinner loading-sm"></span>
+                    </button>
+                </div>
+            </form>
+        </div>
     </div>
 </div>

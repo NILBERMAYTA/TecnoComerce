@@ -44,9 +44,9 @@
                     </div>
                 </div>
             </div>
-            <form method="dialog" class="modal-backdrop">
-                <button type="submit" data-barcode-close>Cerrar</button>
-            </form>
+            <div class="modal-backdrop">
+                <button type="button" data-barcode-close>Cerrar</button>
+            </div>
         </dialog>
     </fieldset>
 

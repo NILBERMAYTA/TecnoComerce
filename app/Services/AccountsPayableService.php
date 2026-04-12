@@ -19,13 +19,15 @@ class AccountsPayableService
     public function syncFromPurchase(Compra $compra): CuentaPorPagar
     {
         return DB::transaction(function () use ($compra) {
-            $compra->loadMissing('cuentaPorPagar.pagos');
+            $compra->loadMissing('cuentaPorPagar.pagos', 'estadoCompra');
 
             $account = $compra->cuentaPorPagar;
             $total = round((float) $compra->total_bs, 2);
-            $paid = $account ? round((float) $account->pagos->sum('monto_bs'), 2) : 0.0;
+            $recordedPaid = $account ? round((float) $account->pagos->sum('monto_bs'), 2) : 0.0;
+            $purchaseMarkedAsPaid = strcasecmp((string) $compra->estadoCompra?->nombre, 'pagado') === 0;
+            $paid = $purchaseMarkedAsPaid ? $total : $recordedPaid;
 
-            if ($paid > $total) {
+            if ($recordedPaid > $total) {
                 throw new RuntimeException('La compra no se puede reducir porque ya tiene pagos registrados por un monto mayor.');
             }
 

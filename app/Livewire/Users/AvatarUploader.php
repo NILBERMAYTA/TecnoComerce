@@ -13,7 +13,17 @@ class AvatarUploader extends Component
 
     public User $user;
 
+    public ?string $currentAvatarUrl = null;
+
+    public string $initials = '';
+
     public $avatar;
+
+    public function mount(User $user): void
+    {
+        $this->user = $user;
+        $this->syncPresentationState();
+    }
 
     public function save(MediaStorageService $mediaStorage): void
     {
@@ -23,8 +33,10 @@ class AvatarUploader extends Component
 
         $mediaStorage->storeUserAvatar($this->user, $this->avatar);
         $this->user->refresh();
+        $this->syncPresentationState();
 
         $this->reset('avatar');
+        $this->dispatch('profile-avatar-updated', avatarUrl: $this->currentAvatarUrl, initials: $this->initials);
         $this->dispatch('toast', message: 'Foto de perfil actualizada correctamente.', type: 'success');
     }
 
@@ -32,7 +44,15 @@ class AvatarUploader extends Component
     {
         $mediaStorage->deleteUserAvatar($this->user);
         $this->user->refresh();
+        $this->syncPresentationState();
+        $this->dispatch('profile-avatar-updated', avatarUrl: $this->currentAvatarUrl, initials: $this->initials);
         $this->dispatch('toast', message: 'Foto de perfil eliminada correctamente.', type: 'success');
+    }
+
+    protected function syncPresentationState(): void
+    {
+        $this->currentAvatarUrl = $this->user->foto_perfil_url;
+        $this->initials = $this->user->initials();
     }
 
     public function render()

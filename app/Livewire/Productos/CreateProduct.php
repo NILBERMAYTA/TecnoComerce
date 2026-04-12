@@ -28,10 +28,6 @@ class CreateProduct extends Component
     public bool $imagen_principal = true;
     public ?string $imagen_descripcion = null;
 
-    public function mount(): void
-    {
-        abort_unless(auth()->user()?->can('productos.crear'), 403);
-    }
 
     public function save(MediaStorageService $mediaStorage)
     {

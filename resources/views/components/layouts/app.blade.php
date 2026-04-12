@@ -7,6 +7,9 @@
 
 @php
     $user = auth()->user();
+    $userRoleNames = $user->getRoleNames()->implode(', ') ?: 'Sin rol';
+    $userAvatarUrl = $user->foto_perfil_url;
+    $userInitials = $user->initials();
     $notifications = [
         [
             'title' => 'Stock minimo detectado',
@@ -98,6 +101,25 @@
         'coin' => '<svg xmlns="http://www.w3.org/2000/svg" class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><ellipse cx="12" cy="7" rx="7" ry="3.5"/><path stroke-linecap="round" stroke-linejoin="round" d="M5 7v10c0 1.933 3.134 3.5 7 3.5s7-1.567 7-3.5V7"/><path stroke-linecap="round" stroke-linejoin="round" d="M5 12c0 1.933 3.134 3.5 7 3.5s7-1.567 7-3.5"/></svg>',
         'percent' => '<svg xmlns="http://www.w3.org/2000/svg" class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 4.5-15 15"/><circle cx="7.5" cy="7.5" r="2.25"/><circle cx="16.5" cy="16.5" r="2.25"/></svg>',
     ];
+
+    $visibleNavigation = collect($navigation)->map(function ($section) use ($user) {
+        $items = collect($section['items'])->filter(function ($item) use ($user) {
+            if (isset($item['role']) && ! $user->hasRole($item['role'])) {
+                return false;
+            }
+
+            if (isset($item['permission']) && ! $user->can($item['permission'])) {
+                return false;
+            }
+
+            return true;
+        })->values();
+
+        return [
+            ...$section,
+            'items' => $items,
+        ];
+    })->filter(fn ($section) => $section['items']->isNotEmpty())->values();
 @endphp
 
 <!DOCTYPE html>
@@ -106,16 +128,14 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
         <title>{{ $title }} | TecNova</title>
+        @livewireStyles
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
-    <body class="min-h-screen bg-base-200 text-base-content transition-colors duration-300">
+    <body class="min-h-screen bg-base-200 text-base-content">
         <x-ui.toast-notifications />
 
         <div class="pointer-events-none fixed inset-0 overflow-hidden">
-            <div class="absolute inset-0 bg-gradient-to-br from-base-200 via-base-100 to-base-300"></div>
-            <div class="absolute -left-24 top-0 h-72 w-72 rounded-full bg-primary/12 blur-3xl"></div>
-            <div class="absolute right-0 top-24 h-80 w-80 rounded-full bg-secondary/10 blur-3xl"></div>
-            <div class="absolute bottom-0 left-1/3 h-72 w-72 rounded-full bg-accent/10 blur-3xl"></div>
+            <div class="absolute inset-0 bg-base-200"></div>
         </div>
 
         <div class="drawer relative z-10 lg:drawer-open">
@@ -124,7 +144,7 @@
             <div class="drawer-content min-h-screen">
                 <div class="flex min-h-screen flex-col">
                     <header class="sticky top-0 z-30 px-3 pt-3 lg:px-5 lg:pt-5">
-                        <div class="navbar rounded-[1.75rem] border border-base-300/70 bg-base-100/80 px-4 shadow-[0_12px_40px_-22px_rgba(15,23,42,0.35)] backdrop-blur xl:px-5">
+                        <div class="navbar rounded-[1.75rem] border border-base-300/70 bg-base-100/90 px-4 shadow-md backdrop-blur-sm xl:px-5">
                             <div class="navbar-start flex-none gap-2 sm:gap-3">
                                 <label for="app-sidebar" aria-label="open sidebar" class="btn btn-square btn-ghost rounded-2xl drawer-button">
                                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round" stroke-width="2" fill="none" stroke="currentColor" class="size-5">
@@ -143,7 +163,7 @@
                             <div class="navbar-end flex-none gap-2 sm:gap-3">
                                 <div class="hidden xl:block">
                                     <div class="badge badge-outline badge-lg border-primary/30 bg-primary/8 px-4 py-4 text-primary">
-                                        {{ $user->getRoleNames()->implode(', ') ?: 'Sin rol' }}
+                                        <span data-user-role-names>{{ $userRoleNames }}</span>
                                     </div>
                                 </div>
 
@@ -158,7 +178,7 @@
                                         </div>
                                     </div>
 
-                                    <div tabindex="0" class="dropdown-content z-20 mt-3 w-[calc(100vw-1rem)] max-w-80 rounded-[1.5rem] border border-base-300/80 bg-base-100 p-2 shadow-2xl sm:w-80">
+                                    <div tabindex="0" class="dropdown-content notifications-dropdown z-20 mt-3 rounded-[1.5rem] border border-base-300/80 bg-base-100 p-2 shadow-xl sm:w-80">
                                         <div class="flex items-center justify-between px-3 py-2">
                                             <div>
                                                 <p class="text-sm font-semibold">Notificaciones</p>
@@ -167,25 +187,27 @@
                                             <span class="badge badge-primary badge-soft">{{ count($notifications) }}</span>
                                         </div>
 
-                                        <ul class="list">
+                                        <div class="space-y-2">
                                             @foreach ($notifications as $notification)
-                                                <li class="list-row rounded-2xl border border-base-300/60 bg-base-200/65 px-3 py-3">
-                                                    <div class="mt-1">
+                                                <article class="rounded-2xl border border-base-300/60 bg-base-200/65 px-3 py-3">
+                                                    <div class="flex items-start gap-3">
                                                         <span @class([
-                                                            'status status-md',
+                                                            'status status-md mt-1 shrink-0',
                                                             'status-warning' => $notification['tone'] === 'warning',
                                                             'status-info' => $notification['tone'] === 'info',
                                                             'status-success' => $notification['tone'] === 'success',
                                                         ])></span>
+                                                        <div class="min-w-0 flex-1">
+                                                            <div class="flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between sm:gap-3">
+                                                                <p class="font-medium leading-snug">{{ $notification['title'] }}</p>
+                                                                <div class="text-xs text-base-content/45 sm:shrink-0">{{ $notification['time'] }}</div>
+                                                            </div>
+                                                            <p class="mt-1 text-sm text-base-content/65">{{ $notification['message'] }}</p>
+                                                        </div>
                                                     </div>
-                                                    <div class="list-col-grow">
-                                                        <p class="font-medium">{{ $notification['title'] }}</p>
-                                                        <p class="mt-1 text-sm text-base-content/65">{{ $notification['message'] }}</p>
-                                                    </div>
-                                                    <div class="text-xs text-base-content/45">{{ $notification['time'] }}</div>
-                                                </li>
+                                                </article>
                                             @endforeach
-                                        </ul>
+                                        </div>
                                     </div>
                                 </div>
 
@@ -216,23 +238,34 @@
                                     <div tabindex="0" role="button" class="btn btn-ghost rounded-2xl px-1.5">
                                         <div class="avatar">
                                             <div class="size-11 overflow-hidden rounded-2xl border border-primary/15 bg-primary text-primary-content shadow-sm">
-                                                @if ($user->foto_perfil_url)
-                                                    <img src="{{ $user->foto_perfil_url }}" alt="Avatar" class="h-full w-full object-cover" />
-                                                @else
-                                                    <div class="flex h-full items-center justify-center text-sm font-black tracking-tight">
-                                                        {{ $user->initials() }}
-                                                    </div>
-                                                @endif
+                                                <img
+                                                    src="{{ $userAvatarUrl ?? '' }}"
+                                                    alt="Avatar"
+                                                    @class([
+                                                        'h-full w-full object-cover',
+                                                        'hidden' => ! $userAvatarUrl,
+                                                    ])
+                                                    data-user-avatar-image
+                                                />
+                                                <div
+                                                    @class([
+                                                        'flex h-full items-center justify-center text-sm font-black tracking-tight',
+                                                        'hidden' => $userAvatarUrl,
+                                                    ])
+                                                    data-user-avatar-fallback
+                                                >
+                                                    <span data-user-initials>{{ $userInitials }}</span>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
 
-                                    <ul tabindex="0" class="menu dropdown-content z-20 mt-3 w-72 rounded-[1.5rem] border border-base-300/80 bg-base-100 p-2 shadow-2xl">
+                                    <ul tabindex="0" class="menu dropdown-content z-20 mt-3 w-72 rounded-[1.5rem] border border-base-300/80 bg-base-100 p-2 shadow-xl">
                                         <li class="menu-title px-3 py-2">
                                             <span>{{ $user->name }}</span>
-                                            <span class="text-[0.7rem] font-normal normal-case tracking-normal text-base-content/50">{{ $user->getRoleNames()->implode(', ') ?: 'Sin rol' }}</span>
+                                            <span class="text-[0.7rem] font-normal normal-case tracking-normal text-base-content/50" data-user-role-names>{{ $userRoleNames }}</span>
                                         </li>
-                                        <li><a href="{{ route('perfil') }}">Mi perfil</a></li>
+                                        <li><a href="{{ route('perfil') }}" wire:navigate>Mi perfil</a></li>
                                         <li>
                                             <form method="POST" action="{{ route('logout') }}">
                                                 @csrf
@@ -251,15 +284,7 @@
                             'max-w-7xl' => $contentWidth === '7xl',
                             'max-w-none' => $contentWidth === 'full',
                         ])>
-                            @if ($subheading)
-                                <div class="card border border-base-300/70 bg-base-100/70 shadow-[0_16px_45px_-28px_rgba(15,23,42,0.32)] backdrop-blur transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_20px_50px_-26px_rgba(15,23,42,0.35)]">
-                                    <div class="card-body px-5 py-5 sm:px-6">
-                                        <p class="text-sm leading-7 text-base-content/65 sm:text-base">{{ $subheading }}</p>
-                                    </div>
-                                </div>
-                            @endif
-
-                            <div class="animate-[fade-in_.45s_ease-out]">
+                            <div>
                                 {{ $slot }}
                             </div>
                         </div>
@@ -270,37 +295,22 @@
             <div class="drawer-side z-40 is-drawer-close:overflow-visible lg:z-auto">
                 <label for="app-sidebar" aria-label="close sidebar" class="drawer-overlay"></label>
 
-                <aside class="border-r border-white/8 bg-neutral text-neutral-content shadow-2xl shadow-neutral/35 is-drawer-close:w-20 is-drawer-open:w-80 transition-[width] duration-300">
+                <aside class="border-r border-white/8 bg-neutral text-neutral-content shadow-xl shadow-neutral/20 is-drawer-close:w-20 is-drawer-open:w-80">
                     <div class="flex min-h-full flex-col">
                         <div class="border-b border-white/8 px-4 py-4">
                             <div class="flex items-center justify-center gap-3">
-                                <div class="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-white/5 p-2 shadow-lg shadow-primary/15 is-drawer-open:hidden">
-                                    <img src="{{ asset('build/assets/logo.png') }}" alt="TecNova" class="h-full w-full object-contain" />
+                                <div class="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-white/5 p-2 is-drawer-open:hidden">
+                                    <img src="{{ asset('logo.png') }}" alt="TecNova" class="h-full w-full object-contain" />
                                 </div>
 
-                                <div class="is-drawer-close:hidden flex w-full justify-center transition duration-300">
-                                    <img src="{{ asset('build/assets/logo.png') }}" alt="TecNova" class="h-28 w-auto max-w-full object-contain" />
+                                <div class="is-drawer-close:hidden flex w-full justify-center">
+                                    <img src="{{ asset('logo.png') }}" alt="TecNova" class="h-28 w-auto max-w-full object-contain" />
                                 </div>
                             </div>
                         </div>
 
-                        <div class="flex-1 overflow-y-auto px-3 pb-5">
-                            @foreach ($navigation as $section)
-                                @php
-                                    $visibleItems = collect($section['items'])->filter(function ($item) use ($user) {
-                                        if (isset($item['role']) && ! $user->hasRole($item['role'])) {
-                                            return false;
-                                        }
-
-                                        if (isset($item['permission']) && ! $user->can($item['permission'])) {
-                                            return false;
-                                        }
-
-                                        return true;
-                                    })->values();
-                                @endphp
-
-                                @if ($visibleItems->isNotEmpty())
+                        <div class="sidebar-scroll flex-1 overflow-y-auto px-3 pb-5">
+                            @foreach ($visibleNavigation as $section)
                                     <div class="mb-5">
                                         <div class="px-3 pb-2 pt-2 is-drawer-close:hidden">
                                             <p class="text-[0.68rem] font-semibold uppercase tracking-[0.28em] text-neutral-content/35">
@@ -309,22 +319,23 @@
                                         </div>
 
                                         <ul class="menu w-full gap-1">
-                                            @foreach ($visibleItems as $item)
+                                            @foreach ($section['items'] as $item)
                                                 @php
                                                     $active = request()->routeIs($item['route']);
                                                 @endphp
                                                 <li>
                                                     <a
                                                         href="{{ route($item['route']) }}"
+                                                        wire:navigate
                                                         data-tip="{{ $item['label'] }}"
                                                         @class([
-                                                            'group rounded-2xl px-3 py-3 transition-all duration-300 ease-out',
+                                                            'group rounded-2xl px-3 py-3',
                                                             'is-drawer-close:tooltip is-drawer-close:tooltip-right justify-center',
-                                                            'bg-white text-neutral shadow-md shadow-black/10' => $active,
-                                                            'hover:bg-white/8 hover:text-white hover:-translate-y-0.5' => ! $active,
+                                                            'bg-white text-neutral shadow-sm' => $active,
+                                                            'hover:bg-white/8 hover:text-white' => ! $active,
                                                         ])
                                                     >
-                                                        <span class="{{ $active ? 'text-primary' : 'text-neutral-content/70 group-hover:text-primary' }} transition-colors duration-300">
+                                                        <span class="{{ $active ? 'text-primary' : 'text-neutral-content/70 group-hover:text-primary' }}">
                                                             {!! $icons[$item['icon']] ?? $icons['box'] !!}
                                                         </span>
                                                         <span class="is-drawer-close:hidden font-medium">{{ $item['label'] }}</span>
@@ -333,14 +344,13 @@
                                             @endforeach
                                         </ul>
                                     </div>
-                                @endif
                             @endforeach
                         </div>
 
                         <div class="border-t border-white/8 px-3 py-3">
                             <div class="is-drawer-close:tooltip is-drawer-close:tooltip-right" data-tip="Alternar sidebar">
                                 <label for="app-sidebar" class="btn btn-ghost w-full justify-start rounded-2xl border border-white/8 bg-white/4 text-neutral-content hover:bg-white/10 drawer-button">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="size-4 shrink-0 transition-transform duration-300 is-drawer-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="size-4 shrink-0 is-drawer-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                         <path stroke-linecap="round" stroke-linejoin="round" d="M15 19.5 7.5 12 15 4.5" />
                                     </svg>
                                     <span class="is-drawer-close:hidden">Contraer menu</span>
@@ -351,5 +361,6 @@
                 </aside>
             </div>
         </div>
+        @livewireScripts
     </body>
 </html>

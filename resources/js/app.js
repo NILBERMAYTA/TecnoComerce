@@ -10,6 +10,8 @@ const BARCODE_MODAL_SELECTOR = '[data-barcode-scanner]';
 const BARCODE_VIDEO_SELECTOR = '[data-barcode-video]';
 const BARCODE_STATUS_SELECTOR = '[data-barcode-status]';
 const BARCODE_CLOSE_SELECTOR = '[data-barcode-close]';
+const PASSWORD_TOGGLE_SELECTOR = '[data-password-toggle]';
+const PASSWORD_INPUT_SELECTOR = 'input[data-password-input]';
 const SIDEBAR_SELECTOR = '#app-sidebar';
 const DESKTOP_MEDIA_QUERY = '(min-width: 1024px)';
 const AVATAR_SIZE = 512;
@@ -19,6 +21,8 @@ const TOAST_CLASSES = {
     warning: 'alert-warning',
     info: 'alert-info',
 };
+const APP_READY_ATTRIBUTE = 'data-app-initialized';
+const SPA_DISABLED_ATTRIBUTE = 'data-spa-disabled';
 
 const resolveTheme = () => {
     const savedTheme = window.localStorage.getItem(STORAGE_KEY);
@@ -188,6 +192,82 @@ const showToast = ({ message, type = 'success' }) => {
 
     container.append(toast);
     dismissToast(toast);
+};
+
+const syncAvatarPresentation = ({ avatarUrl, initials }) => {
+    document.querySelectorAll('[data-user-avatar-image]').forEach((image) => {
+        if (! (image instanceof HTMLImageElement)) {
+            return;
+        }
+
+        if (avatarUrl) {
+            image.src = avatarUrl;
+            image.classList.remove('hidden');
+        } else {
+            image.classList.add('hidden');
+        }
+    });
+
+    document.querySelectorAll('[data-user-avatar-fallback]').forEach((fallback) => {
+        fallback.classList.toggle('hidden', Boolean(avatarUrl));
+    });
+
+    document.querySelectorAll('[data-user-initials]').forEach((node) => {
+        node.textContent = initials || '';
+    });
+};
+
+const isModifiedNavigationEvent = (event) => event.defaultPrevented
+    || event.button !== 0
+    || event.metaKey
+    || event.ctrlKey
+    || event.shiftKey
+    || event.altKey;
+
+const isSpaNavigableLink = (link) => {
+    if (! (link instanceof HTMLAnchorElement)) {
+        return false;
+    }
+
+    const href = link.getAttribute('href');
+
+    if (! href || href.startsWith('#') || link.hasAttribute('download')) {
+        return false;
+    }
+
+    if (link.target && link.target !== '_self') {
+        return false;
+    }
+
+    if (link.dataset.spaDisabled === 'true' || link.hasAttribute(SPA_DISABLED_ATTRIBUTE)) {
+        return false;
+    }
+
+    const url = new URL(link.href, window.location.origin);
+
+    if (url.origin !== window.location.origin) {
+        return false;
+    }
+
+    if (['mailto:', 'tel:'].includes(url.protocol)) {
+        return false;
+    }
+
+    if (url.pathname === window.location.pathname && url.search === window.location.search && url.hash) {
+        return false;
+    }
+
+    return true;
+};
+
+const navigateWithLivewire = (url) => {
+    if (! window.Livewire || typeof window.Livewire.navigate !== 'function') {
+        window.location.assign(url);
+
+        return;
+    }
+
+    window.Livewire.navigate(url);
 };
 
 let barcodeScannerState = {
@@ -395,11 +475,15 @@ const startBarcodeScanner = async (input) => {
     }
 };
 
-document.addEventListener('DOMContentLoaded', () => {
+const bindThemeControls = () => {
     applyTheme(resolveTheme());
-    applySidebarState(resolveSidebarState());
 
     document.querySelectorAll('.theme-controller').forEach((input) => {
+        if (input.hasAttribute(APP_READY_ATTRIBUTE)) {
+            return;
+        }
+
+        input.setAttribute(APP_READY_ATTRIBUTE, 'true');
         input.addEventListener('change', (event) => {
             if (! event.target.checked) {
                 return;
@@ -410,20 +494,92 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     document.querySelectorAll('.theme-toggle').forEach((input) => {
+        if (input.hasAttribute(APP_READY_ATTRIBUTE)) {
+            return;
+        }
+
+        input.setAttribute(APP_READY_ATTRIBUTE, 'true');
         input.addEventListener('change', (event) => {
             applyTheme(event.target.checked ? 'tecnova' : 'business');
         });
     });
+};
+
+const bindSidebarToggle = () => {
+    applySidebarState(resolveSidebarState());
 
     const sidebarToggle = document.querySelector(SIDEBAR_SELECTOR);
 
     if (sidebarToggle instanceof HTMLInputElement) {
+        if (sidebarToggle.hasAttribute(APP_READY_ATTRIBUTE)) {
+            return;
+        }
+
+        sidebarToggle.setAttribute(APP_READY_ATTRIBUTE, 'true');
         sidebarToggle.addEventListener('change', (event) => {
             applySidebarState(event.target.checked);
         });
     }
+};
 
+const bindBarcodeModals = () => {
+    document.querySelectorAll(BARCODE_MODAL_SELECTOR).forEach((modal) => {
+        if (! (modal instanceof HTMLDialogElement) || modal.hasAttribute(APP_READY_ATTRIBUTE)) {
+            return;
+        }
+
+        modal.setAttribute(APP_READY_ATTRIBUTE, 'true');
+        modal.addEventListener('close', () => {
+            stopBarcodeScanner();
+        });
+    });
+};
+
+const hydrateServerToasts = () => {
+    document.querySelectorAll('[data-toast]').forEach((toast) => {
+        if (toast.hasAttribute(APP_READY_ATTRIBUTE)) {
+            return;
+        }
+
+        toast.setAttribute(APP_READY_ATTRIBUTE, 'true');
+        dismissToast(toast);
+    });
+};
+
+const initializeApp = () => {
+    bindThemeControls();
+    bindSidebarToggle();
+    bindBarcodeModals();
+    hydrateServerToasts();
+};
+
+const bindGlobalListeners = () => {
     document.addEventListener('click', (event) => {
+        const link = event.target.closest('a');
+
+        if (link && isSpaNavigableLink(link) && ! isModifiedNavigationEvent(event)) {
+            event.preventDefault();
+            navigateWithLivewire(link.href);
+
+            return;
+        }
+
+        const passwordToggle = event.target.closest(PASSWORD_TOGGLE_SELECTOR);
+
+        if (passwordToggle instanceof HTMLButtonElement) {
+            const input = passwordToggle.closest('label, .input, fieldset, div')?.querySelector(PASSWORD_INPUT_SELECTOR);
+
+            if (input instanceof HTMLInputElement) {
+                const isPassword = input.type === 'password';
+
+                input.type = isPassword ? 'text' : 'password';
+                passwordToggle.setAttribute('aria-label', isPassword ? 'Ocultar contrasena' : 'Mostrar contrasena');
+                passwordToggle.classList.toggle('text-primary', isPassword);
+            }
+
+            return;
+        }
+
         const trigger = event.target.closest(BARCODE_TRIGGER_SELECTOR);
 
         if (trigger instanceof HTMLElement) {
@@ -446,16 +602,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 stopBarcodeScanner();
             }
         }
-    });
-
-    document.querySelectorAll(BARCODE_MODAL_SELECTOR).forEach((modal) => {
-        if (! (modal instanceof HTMLDialogElement)) {
-            return;
-        }
-
-        modal.addEventListener('close', () => {
-            stopBarcodeScanner();
-        });
     });
 
     document.addEventListener('change', async (event) => {
@@ -482,14 +628,21 @@ document.addEventListener('DOMContentLoaded', () => {
         input.dispatchEvent(new Event('change', { bubbles: true }));
     }, true);
 
-    document.querySelectorAll('[data-toast]').forEach((toast) => {
-        dismissToast(toast);
-    });
-
     document.addEventListener('toast', (event) => {
         showToast({
             message: event.detail?.message,
             type: event.detail?.type,
         });
     });
-});
+
+    document.addEventListener('profile-avatar-updated', (event) => {
+        syncAvatarPresentation({
+            avatarUrl: event.detail?.avatarUrl || '',
+            initials: event.detail?.initials || '',
+        });
+    });
+};
+
+document.addEventListener('DOMContentLoaded', initializeApp);
+document.addEventListener('livewire:navigated', initializeApp);
+bindGlobalListeners();

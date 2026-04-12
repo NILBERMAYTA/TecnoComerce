@@ -1,6 +1,6 @@
 <div class="space-y-6">
     <section class="space-y-6">
-        <div class="card border border-base-300/70 bg-base-100/85 shadow-xl backdrop-blur">
+        <div class="card border border-base-300/70 bg-base-100 shadow-md transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-xl">
             <div class="card-body gap-5 sm:gap-6">
                 <div class="flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-start sm:justify-between">
                     <div class="max-w-2xl">
@@ -10,7 +10,7 @@
                         </p>
                     </div>
 
-                    <a href="{{ route('usuarios.create') }}" class="btn btn-primary w-full rounded-2xl shadow-lg shadow-primary/20 sm:w-auto">
+                    <a href="{{ route('usuarios.create') }}" wire:navigate class="btn btn-primary w-full rounded-2xl sm:w-auto">
                         Nuevo usuario
                     </a>
                 </div>
@@ -51,7 +51,7 @@
 
                 <div class="space-y-3 lg:hidden">
                     @forelse ($users as $user)
-                        <div class="card border border-base-300/70 bg-base-100/90 shadow-sm">
+                        <div class="card border border-base-300/70 bg-base-100 shadow-sm transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-lg">
                             <div class="card-body gap-4 p-4">
                                 <div class="flex items-start gap-3">
                                     <div class="avatar">
@@ -87,19 +87,19 @@
                                 </div>
 
                                 <div class="join join-horizontal w-full">
-                                    <a href="{{ route('usuarios.edit', $user) }}" class="btn btn-ghost btn-sm join-item flex-1">editar</a>
+                                    <a href="{{ route('usuarios.edit', $user) }}" wire:navigate class="btn btn-ghost btn-sm join-item flex-1">editar</a>
                                     <button wire:click="confirmDelete({{ $user->id }})" class="btn btn-ghost btn-sm join-item flex-1 text-error">eliminar</button>
                                 </div>
                             </div>
                         </div>
                     @empty
-                        <div class="rounded-[1.5rem] border border-base-300/70 bg-base-100/90 p-6 text-center text-sm text-base-content/55">
+                        <div class="rounded-[1.5rem] border border-base-300/70 bg-base-100 p-6 text-center text-sm text-base-content/55">
                             Todavia no hay usuarios registrados.
                         </div>
                     @endforelse
                 </div>
 
-                <div class="hidden overflow-x-auto rounded-[1.5rem] border border-base-300/70 bg-base-100/80 lg:block">
+                <div class="hidden overflow-x-auto rounded-[1.5rem] border border-base-300/70 bg-base-100 shadow-sm lg:block">
                     <table class="table">
                         <thead>
                             <tr>
@@ -144,7 +144,7 @@
                                     </td>
                                     <td class="text-right">
                                         <div class="join join-horizontal">
-                                            <a href="{{ route('usuarios.edit', $user) }}" class="btn btn-ghost btn-xs join-item">editar</a>
+                                            <a href="{{ route('usuarios.edit', $user) }}" wire:navigate class="btn btn-ghost btn-xs join-item">editar</a>
                                             <button wire:click="confirmDelete({{ $user->id }})" class="btn btn-ghost btn-xs join-item text-error">eliminar</button>
                                         </div>
                                     </td>

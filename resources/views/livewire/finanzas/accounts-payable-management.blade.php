@@ -100,7 +100,7 @@
                     <form wire:submit="savePayment" class="rounded-[1.5rem] border border-base-300/70 bg-base-100/90 p-5 shadow-sm space-y-4">
                         <div>
                             <h3 class="text-lg font-black">Registrar pago</h3>
-                            <p class="mt-1 text-sm text-base-content/60">{{ $selectedAccount->proveedor?->nombre }} · saldo Bs {{ number_format((float) $selectedAccount->saldo_bs, 2) }}</p>
+                            <p class="mt-1 text-sm text-base-content/60">{{ $selectedAccount->proveedor?->nombre }} Â· saldo Bs {{ number_format((float) $selectedAccount->saldo_bs, 2) }}</p>
                         </div>
                         <fieldset class="fieldset"><legend class="fieldset-legend">Fecha pago</legend><input wire:model="fecha_pago" type="datetime-local" class="input input-bordered w-full" />@error('fecha_pago')<span class="label text-error">{{ $message }}</span>@enderror</fieldset>
                         <fieldset class="fieldset"><legend class="fieldset-legend">Monto Bs</legend><input wire:model="monto_pago_bs" type="number" step="0.01" min="0.01" max="{{ $selectedAccount->saldo_bs }}" class="input input-bordered w-full" />@error('monto_bs')<span class="label text-error">{{ $message }}</span>@enderror</fieldset>
@@ -108,7 +108,9 @@
                         <fieldset class="fieldset"><legend class="fieldset-legend">Referencia</legend><input wire:model="referencia_pago" type="text" class="input input-bordered w-full" />@error('referencia')<span class="label text-error">{{ $message }}</span>@enderror</fieldset>
                         <label class="flex items-start gap-3 rounded-2xl border border-base-300/70 bg-base-200/60 p-4">
                             <input wire:model="usar_caja_abierta" type="checkbox" class="checkbox checkbox-primary mt-0.5" />
-                            <span class="text-sm text-base-content/70">Registrar tambien salida de caja@if($openRegister) en apertura #{{ $openRegister->id }}@else. No tienes caja abierta ahora mismo.@endif</span>
+                            <span class="text-sm text-base-content/70">
+                                {{ $openRegister ? 'Registrar tambien salida de caja en apertura #'.$openRegister->id : 'Registrar tambien salida de caja. No tienes caja abierta ahora mismo.' }}
+                            </span>
                         </label>
                         <div class="flex justify-end gap-3"><button type="button" wire:click="cancelPaymentForm" class="btn btn-ghost">Cancelar</button><button type="submit" class="btn btn-primary">Guardar pago</button></div>
                     </form>

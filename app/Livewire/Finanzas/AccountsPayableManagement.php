@@ -265,6 +265,11 @@ class AccountsPayableManagement extends Component
 
         $accountsQuery = CuentaPorPagar::query()
             ->with(['proveedor', 'compra', 'estadoCuenta', 'pagos'])
+            ->where('saldo_bs', '>', 0)
+            ->where(function ($query) {
+                $query->whereNull('compra_id')
+                    ->orWhereHas('compra.estadoCompra', fn ($purchaseStateQuery) => $purchaseStateQuery->where('nombre', '!=', 'pagado'));
+            })
             ->when($this->search !== '', function ($query) {
                 $term = '%' . trim($this->search) . '%';
 
@@ -304,8 +309,14 @@ class AccountsPayableManagement extends Component
             'pendingDeleteAccount' => $this->pendingDeleteAccountId ? CuentaPorPagar::query()->with('proveedor')->find($this->pendingDeleteAccountId) : null,
             'pendingDeletePayment' => $this->pendingDeletePaymentId ? PagoCuentaPorPagar::query()->with('cuentaPorPagar.proveedor')->find($this->pendingDeletePaymentId) : null,
             'openRegister' => $cashRegisterService->getOpenRegisterForUser((int) auth()->id()),
-            'manualAccounts' => CuentaPorPagar::query()->whereNull('compra_id')->count(),
-            'linkedPurchases' => Compra::query()->whereHas('cuentaPorPagar')->count(),
+            'manualAccounts' => CuentaPorPagar::query()
+                ->whereNull('compra_id')
+                ->where('saldo_bs', '>', 0)
+                ->count(),
+            'linkedPurchases' => Compra::query()
+                ->whereHas('estadoCompra', fn ($query) => $query->where('nombre', '!=', 'pagado'))
+                ->whereHas('cuentaPorPagar', fn ($query) => $query->where('saldo_bs', '>', 0))
+                ->count(),
         ]);
     }
 

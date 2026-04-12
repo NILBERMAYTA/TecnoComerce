@@ -1,4 +1,4 @@
-<div class="card bg-base-100 shadow-sm">
+<div class="card bg-base-100 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-lg">
     <div class="card-body gap-5">
         <div>
             <h3 class="text-lg font-semibold">Imagenes del producto</h3>

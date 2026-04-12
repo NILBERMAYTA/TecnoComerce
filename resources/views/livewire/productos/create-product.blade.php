@@ -1,17 +1,17 @@
-<div class="card border border-base-300/70 bg-base-100/85 shadow-xl backdrop-blur">
+<div class="card border border-base-300/70 bg-base-100 shadow-md transition-all duration-200 hover:-translate-y-1 hover:shadow-xl">
     <div class="card-body gap-6">
         <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                <div>
-                    <h2 class="text-2xl font-black tracking-tight sm:text-3xl">Nuevo producto</h2>
-                    <p class="mt-2 text-sm text-base-content/65 sm:text-base">Crea el registro base con identificacion, categoria, marca y trazabilidad. Las imagenes se cargan en el paso siguiente.</p>
-                </div>
-            <a href="{{ route('productos.index') }}" class="btn btn-ghost rounded-2xl">Volver</a>
+            <div>
+                <h2 class="text-2xl font-black tracking-tight sm:text-3xl">Nuevo producto</h2>
+                <p class="mt-2 text-sm text-base-content/65 sm:text-base">Crea el registro base con identificacion, categoria, marca y trazabilidad. Las imagenes se cargan en el paso siguiente.</p>
+            </div>
+            <a href="{{ route('productos.index') }}" wire:navigate class="btn btn-ghost rounded-2xl">Volver</a>
         </div>
 
-        <form wire:submit="save" class="space-y-6">
+        <form wire:submit.prevent="save" class="space-y-6">
             @include('livewire.productos._form-fields')
 
-            <div class="rounded-[1.5rem] border border-base-300/70 bg-base-100/80 p-4 sm:p-5">
+            <div class="rounded-[1.5rem] border border-base-300/70 bg-base-100 p-4 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-lg sm:p-5">
                 <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                     <div>
                         <h3 class="text-lg font-black">Imagen inicial</h3>
@@ -23,7 +23,7 @@
                 <div class="mt-5 grid gap-4 lg:grid-cols-[0.95fr_1.05fr]">
                     <div class="space-y-3">
                         @if ($imagen)
-                            <figure class="overflow-hidden rounded-box border border-base-300 bg-base-200">
+                            <figure class="overflow-hidden rounded-box border border-base-300 bg-base-200 shadow-sm">
                                 <img src="{{ $imagen->temporaryUrl() }}" alt="Preview imagen" class="h-80 w-full object-cover sm:h-96 lg:h-64 xl:h-72">
                             </figure>
                         @else
@@ -52,8 +52,10 @@
                 </div>
             </div>
 
-            <div class="flex justify-end">
-                <button type="submit" class="btn btn-primary rounded-2xl shadow-lg shadow-primary/20">Crear producto</button>
+            <div class="rounded-[1.5rem] border border-base-300/70 bg-base-100 px-4 py-4 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-lg">
+                <div class="flex justify-end">
+                    <button type="submit" class="btn btn-primary rounded-2xl">Crear producto</button>
+                </div>
             </div>
         </form>
     </div>

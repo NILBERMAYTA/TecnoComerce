@@ -9,5 +9,5 @@
         <button class="btn btn-primary w-full">Crear cuenta</button>
     </form>
     <div class="divider my-1">o</div>
-    <a href="{{ route('login') }}" class="btn btn-outline w-full">Ya tengo cuenta</a>
+    <a href="{{ route('login') }}" wire:navigate class="btn btn-outline w-full">Ya tengo cuenta</a>
 </x-layouts.auth>

@@ -105,4 +105,38 @@
         box-shadow: 0 0 18px color-mix(in oklab, var(--color-accent) 70%, transparent);
         transform: translateY(-50%);
     }
+
+    .sidebar-scroll {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+
+    .sidebar-scroll::-webkit-scrollbar {
+        display: none;
+    }
+
+    .notifications-dropdown {
+        left: auto;
+        right: 0;
+        width: min(20rem, calc(100vw - 1rem));
+        max-height: min(70vh, 32rem);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+    }
+}
+
+@media (max-width: 1023px) {
+    @layer components {
+        .notifications-dropdown {
+            position: fixed !important;
+            top: calc(env(safe-area-inset-top, 0px) + 4.75rem) !important;
+            left: 1rem !important;
+            right: 1rem !important;
+            width: auto !important;
+            min-width: 0 !important;
+            max-width: none !important;
+            box-sizing: border-box !important;
+            transform: none !important;
+        }
+    }
 }

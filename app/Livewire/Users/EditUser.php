@@ -36,7 +36,6 @@ class EditUser extends Component
 
     public function mount(User $user): void
     {
-        abort_unless(auth()->user()?->hasRole('Super Admin'), 403);
 
         $this->user = $user->load('roles');
         $this->name = $this->user->name;

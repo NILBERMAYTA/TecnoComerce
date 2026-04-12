@@ -52,7 +52,7 @@
                             </ul>
                         </div>
                         @if (Route::has('login'))
-                            <a href="{{ route('login') }}" class="btn btn-primary btn-sm">Ingresar</a>
+                            <a href="{{ route('login') }}" wire:navigate class="btn btn-primary btn-sm">Ingresar</a>
                         @endif
                     </div>
                 </div>
