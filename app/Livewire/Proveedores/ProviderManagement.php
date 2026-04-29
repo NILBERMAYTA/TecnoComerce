@@ -13,20 +13,38 @@ class ProviderManagement extends Component
     use WithPagination;
 
     public string $search = '';
+
     public bool $showForm = false;
+
     public bool $editing = false;
+
     public ?int $editingId = null;
+
     public ?int $pendingDeleteId = null;
+
     public string $nombre = '';
+
     public ?int $tipo_proveedor_id = null;
+
     public string $nit = '';
+
     public string $telefono = '';
+
     public string $email = '';
+
     public string $direccion = '';
+
     public string $contacto = '';
+
     public string $descripcion = '';
+
     public bool $activo = true;
+
     public int $perPage = 10;
+
+    protected $queryString = [
+        'search' => ['except' => ''],
+    ];
 
     public function mount(): void
     {
@@ -82,6 +100,7 @@ class ProviderManagement extends Component
         session()->flash('success', $message);
         $this->dispatch('toast', message: $message, type: 'success');
         $this->resetForm();
+        $this->resetPage();
     }
 
     public function confirmDelete(int $id): void
@@ -115,6 +134,7 @@ class ProviderManagement extends Component
         session()->flash('success', $message);
         $this->dispatch('toast', message: $message, type: 'success');
         $this->pendingDeleteId = null;
+        $this->resetPage();
     }
 
     public function cancelForm(): void
@@ -131,10 +151,11 @@ class ProviderManagement extends Component
 
     public function render()
     {
-        $query = Proveedor::query()
+        $baseQuery = Proveedor::query();
+        $proveedoresQuery = (clone $baseQuery)
             ->with('tipoProveedor')
             ->when($this->search !== '', function ($query) {
-                $term = '%' . trim($this->search) . '%';
+                $term = '%'.trim($this->search).'%';
                 $query->where(fn ($q) => $q
                     ->where('nombre', 'like', $term)
                     ->orWhere('nit', 'like', $term)
@@ -144,13 +165,11 @@ class ProviderManagement extends Component
             })
             ->orderBy('nombre');
 
-        $statsQuery = clone $query;
-
         return view('livewire.proveedores.provider-management', [
             'tiposProveedor' => TipoProveedor::query()->orderBy('nombre')->get(),
-            'proveedores' => $query->paginate($this->perPage),
-            'totalProveedores' => (clone $statsQuery)->count(),
-            'activeProveedores' => (clone $statsQuery)->where('activo', true)->count(),
+            'proveedores' => $proveedoresQuery->simplePaginate($this->perPage),
+            'totalProveedores' => (clone $baseQuery)->count(),
+            'activeProveedores' => (clone $baseQuery)->where('activo', true)->count(),
             'pendingDelete' => $this->pendingDeleteId ? Proveedor::query()->find($this->pendingDeleteId) : null,
         ]);
     }

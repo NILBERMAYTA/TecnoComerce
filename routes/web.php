@@ -1,12 +1,14 @@
 <?php
 
+use App\Http\Controllers\DashboardController;
+use App\Models\Producto;
 use App\Models\User;
 use Illuminate\Support\Facades\Route;
 
 Route::view('/', 'welcome')->name('home');
 
 Route::middleware('auth')->group(function () {
-    Route::view('/dashboard', 'dashboard')->name('dashboard');
+    Route::get('/dashboard', DashboardController::class)->name('dashboard');
     Route::view('/perfil', 'system.perfil')->name('perfil');
 
     Route::middleware('role:Super Admin')->group(function () {
@@ -27,7 +29,7 @@ Route::middleware('auth')->group(function () {
     });
 
     Route::middleware('permission:productos.editar')->group(function () {
-        Route::get('/productos/{producto}/editar', fn (\App\Models\Producto $producto) => view('system.productos-edit', [
+        Route::get('/productos/{producto}/editar', fn (Producto $producto) => view('system.productos-edit', [
             'producto' => $producto,
         ]))->name('productos.edit');
     });

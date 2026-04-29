@@ -2,6 +2,11 @@
 
 namespace App\Livewire\Catalogos;
 
+use App\Models\CategoriaProducto;
+use App\Models\Marca;
+use App\Models\MetodoPago;
+use App\Models\Moneda;
+use App\Models\TipoProveedor;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\QueryException;
 use Illuminate\Validation\Rule;
@@ -37,6 +42,10 @@ class CatalogManagement extends Component
     public array $definition = [];
 
     public int $perPage = 10;
+
+    protected $queryString = [
+        'search' => ['except' => ''],
+    ];
 
     public function mount(string $catalog): void
     {
@@ -120,7 +129,7 @@ class CatalogManagement extends Component
         /** @var Model $record */
         $record = $this->editingId
             ? $this->query()->findOrFail($this->editingId)
-            : new $this->definition['model']();
+            : new $this->definition['model'];
 
         $record->fill($payload);
         $record->save();
@@ -132,6 +141,7 @@ class CatalogManagement extends Component
         session()->flash('success', $message);
         $this->dispatch('toast', message: $message, type: 'success');
         $this->resetForm();
+        $this->resetPage();
     }
 
     public function delete(): void
@@ -154,13 +164,15 @@ class CatalogManagement extends Component
         session()->flash('success', $message);
         $this->dispatch('toast', message: $message, type: 'success');
         $this->pendingDeleteId = null;
+        $this->resetPage();
     }
 
     public function render()
     {
-        $query = $this->query()
+        $baseQuery = $this->query();
+        $recordsQuery = (clone $baseQuery)
             ->when($this->search !== '', function ($query) {
-                $term = '%' . trim($this->search) . '%';
+                $term = '%'.trim($this->search).'%';
 
                 $query->where(function ($innerQuery) use ($term) {
                     $innerQuery->where('nombre', 'like', $term);
@@ -177,14 +189,12 @@ class CatalogManagement extends Component
             })
             ->orderBy($this->definition['primary_order']);
 
-        $statsQuery = clone $query;
-
         return view('livewire.catalogos.catalog-management', [
-            'records' => $query->paginate($this->perPage),
+            'records' => $recordsQuery->simplePaginate($this->perPage),
             'stats' => [
-                'total' => (clone $statsQuery)->count(),
-                'active' => $this->definition['type'] === 'active' ? (clone $statsQuery)->where('activo', true)->count() : null,
-                'currency_codes' => $this->definition['type'] === 'currency' ? (clone $statsQuery)->distinct('codigo')->count('codigo') : null,
+                'total' => (clone $baseQuery)->count(),
+                'active' => $this->definition['type'] === 'active' ? (clone $baseQuery)->where('activo', true)->count() : null,
+                'currency_codes' => $this->definition['type'] === 'currency' ? (clone $baseQuery)->distinct('codigo')->count('codigo') : null,
             ],
             'pendingDelete' => $this->pendingDeleteId ? $this->query()->find($this->pendingDeleteId) : null,
         ]);
@@ -244,7 +254,7 @@ class CatalogManagement extends Component
                 'deleted_message' => 'La categoria fue eliminada correctamente.',
                 'blocked_delete_message' => 'No se puede eliminar la categoria porque ya esta en uso.',
                 'description' => 'Base de clasificacion para productos, filtros y reportes.',
-                'model' => \App\Models\CategoriaProducto::class,
+                'model' => CategoriaProducto::class,
                 'table' => 'categorias_producto',
                 'type' => 'descriptive',
                 'primary_order' => 'nombre',
@@ -256,7 +266,7 @@ class CatalogManagement extends Component
                 'deleted_message' => 'La marca fue eliminada correctamente.',
                 'blocked_delete_message' => 'No se puede eliminar la marca porque ya esta en uso.',
                 'description' => 'Catalogo comercial para asociar fabricante o linea del producto.',
-                'model' => \App\Models\Marca::class,
+                'model' => Marca::class,
                 'table' => 'marcas',
                 'type' => 'descriptive',
                 'primary_order' => 'nombre',
@@ -268,7 +278,7 @@ class CatalogManagement extends Component
                 'deleted_message' => 'El metodo de pago fue eliminado correctamente.',
                 'blocked_delete_message' => 'No se puede eliminar el metodo de pago porque ya esta en uso.',
                 'description' => 'Opciones disponibles para ventas, caja y cuentas por pagar.',
-                'model' => \App\Models\MetodoPago::class,
+                'model' => MetodoPago::class,
                 'table' => 'metodos_pago',
                 'type' => 'active',
                 'primary_order' => 'nombre',
@@ -280,7 +290,7 @@ class CatalogManagement extends Component
                 'deleted_message' => 'El tipo de proveedor fue eliminado correctamente.',
                 'blocked_delete_message' => 'No se puede eliminar el tipo de proveedor porque ya esta en uso.',
                 'description' => 'Clasificacion operativa para compras, consignacion y mixtos.',
-                'model' => \App\Models\TipoProveedor::class,
+                'model' => TipoProveedor::class,
                 'table' => 'tipos_proveedor',
                 'type' => 'descriptive',
                 'primary_order' => 'nombre',
@@ -292,7 +302,7 @@ class CatalogManagement extends Component
                 'deleted_message' => 'La moneda fue eliminada correctamente.',
                 'blocked_delete_message' => 'No se puede eliminar la moneda porque ya esta en uso.',
                 'description' => 'Monedas habilitadas para compras, tipos de cambio y reportes.',
-                'model' => \App\Models\Moneda::class,
+                'model' => Moneda::class,
                 'table' => 'monedas',
                 'type' => 'currency',
                 'primary_order' => 'codigo',

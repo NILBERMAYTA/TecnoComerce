@@ -7,6 +7,7 @@
                     <p class="mt-2 text-sm text-base-content/65 sm:text-base">Apertura y cierre de caja por usuario, con registro de cobros y movimientos operativos.</p>
                 </div>
                 <div class="flex flex-col gap-2 sm:flex-row">
+                    @can('configuracion.gestionar')<button wire:click="openCashboxCreate" class="btn btn-secondary rounded-2xl">Nueva caja</button>@endcan
                     @can('caja.abrir')<button wire:click="openOpenForm" class="btn btn-primary rounded-2xl">Abrir caja</button>@endcan
                     @can('caja.movimientos.ver')<button wire:click="openMovementForm" class="btn btn-outline rounded-2xl">Movimiento</button>@endcan
                     @can('caja.cerrar')<button wire:click="openCloseForm" class="btn btn-outline rounded-2xl">Cerrar caja</button>@endcan
@@ -25,6 +26,60 @@
                 </label>
             </div>
 
+            @if($cajas->isEmpty())
+                <div class="rounded-[1.5rem] border border-warning/25 bg-warning/10 p-4 sm:p-5">
+                    <div class="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+                        <div>
+                            <h3 class="text-lg font-black">No hay cajas activas</h3>
+                            <p class="mt-1 text-sm text-base-content/65">Para abrir caja primero debes crear una caja operativa.</p>
+                        </div>
+                        @can('configuracion.gestionar')
+                            <button wire:click="openCashboxCreate" class="btn btn-warning rounded-2xl">Crear caja</button>
+                        @endcan
+                    </div>
+                </div>
+            @endif
+
+            @can('configuracion.gestionar')
+                <div class="rounded-[1.5rem] border border-base-300/70 bg-base-100/80 p-4 shadow-sm sm:p-5">
+                    <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                        <div>
+                            <h3 class="text-xl font-black">Cajas configuradas</h3>
+                            <p class="mt-1 text-sm text-base-content/60">Solo las cajas activas aparecen al abrir caja.</p>
+                        </div>
+                        <button wire:click="openCashboxCreate" class="btn btn-secondary btn-sm rounded-2xl">Nueva caja</button>
+                    </div>
+
+                    <div class="mt-4 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+                        @forelse($allCajas as $caja)
+                            <article wire:key="cashbox-card-{{ $caja->id }}" class="rounded-2xl border border-base-300/70 bg-base-200/35 p-4">
+                                <div class="flex items-start justify-between gap-3">
+                                    <div class="min-w-0">
+                                        <p class="truncate font-bold">{{ $caja->nombre }}</p>
+                                        <p class="mt-1 text-sm text-base-content/55">{{ $caja->descripcion ?: 'Sin descripcion' }}</p>
+                                    </div>
+                                    <span class="badge {{ $caja->activa ? 'badge-success badge-soft' : 'badge-ghost' }}">
+                                        {{ $caja->activa ? 'Activa' : 'Inactiva' }}
+                                    </span>
+                                </div>
+
+                                <div class="mt-4 flex items-center justify-between gap-3">
+                                    <span class="text-xs text-base-content/50">{{ $caja->aperturas_count }} aperturas</span>
+                                    <div class="join join-horizontal">
+                                        <button wire:click="editCashbox({{ $caja->id }})" wire:loading.attr="disabled" class="btn btn-ghost btn-xs join-item">Editar</button>
+                                        <button wire:click="confirmCashboxDelete({{ $caja->id }})" wire:loading.attr="disabled" class="btn btn-ghost btn-xs join-item text-error">Eliminar</button>
+                                    </div>
+                                </div>
+                            </article>
+                        @empty
+                            <div class="rounded-2xl border border-base-300/70 bg-base-200/35 p-5 text-center text-sm text-base-content/55 md:col-span-2 xl:col-span-3">
+                                No hay cajas registradas.
+                            </div>
+                        @endforelse
+                    </div>
+                </div>
+            @endcan
+
             @if($openRegister)
                 @php($balance = (float) $openRegister->monto_inicial_bs + $openRegister->movimientos->sum(fn ($m) => $m->tipoMovimiento?->nombre === 'egreso' ? -(float) $m->monto_bs : (float) $m->monto_bs))
                 <div class="rounded-[1.5rem] border border-success/20 bg-success/8 p-4 sm:p-5">
@@ -41,6 +96,59 @@
                 </div>
             @endif
 
+            @if($showCashboxForm)
+                <dialog class="modal modal-open">
+                    <div class="modal-box w-11/12 max-w-2xl rounded-[1.75rem] border border-base-300/70 p-0 shadow-2xl">
+                        <div class="border-b border-base-300/70 bg-base-200/45 px-5 py-4 sm:px-6">
+                            <div class="flex items-start justify-between gap-4">
+                                <div>
+                                    <p class="text-xs font-semibold uppercase tracking-[0.24em] text-secondary/70">{{ $editingCashboxId ? 'Editar' : 'Crear' }}</p>
+                                    <h3 class="mt-1 text-xl font-black tracking-tight">{{ $editingCashboxId ? 'Editar caja' : 'Nueva caja' }}</h3>
+                                    <p class="mt-1 text-sm text-base-content/55">Esta caja podra seleccionarse al abrir una jornada.</p>
+                                </div>
+                                <button type="button" wire:click="cancelCashboxForm" class="btn btn-ghost btn-square rounded-2xl" aria-label="Cerrar modal">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="m6 6 12 12M18 6 6 18" />
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+
+                        <form wire:submit="saveCashbox" class="space-y-4 px-5 py-5 sm:px-6">
+                            <fieldset class="fieldset">
+                                <legend class="fieldset-legend">Nombre</legend>
+                                <input wire:model="cashbox_nombre" class="input input-bordered w-full rounded-2xl" placeholder="Caja principal" autofocus />
+                                @error('cashbox_nombre')<span class="label text-error">{{ $message }}</span>@enderror
+                            </fieldset>
+
+                            <fieldset class="fieldset">
+                                <legend class="fieldset-legend">Descripcion</legend>
+                                <textarea wire:model="cashbox_descripcion" class="textarea textarea-bordered min-h-24 w-full rounded-2xl" placeholder="Ubicacion o uso de la caja"></textarea>
+                                @error('cashbox_descripcion')<span class="label text-error">{{ $message }}</span>@enderror
+                            </fieldset>
+
+                            <label class="label cursor-pointer justify-start gap-3 rounded-2xl border border-base-300 bg-base-100 px-4 py-3">
+                                <input wire:model.live="cashbox_activa" type="checkbox" class="toggle toggle-primary" />
+                                <span class="font-medium">{{ $cashbox_activa ? 'Activa' : 'Inactiva' }}</span>
+                            </label>
+                            @error('cashbox_activa')<span class="label text-error">{{ $message }}</span>@enderror
+
+                            <div class="modal-action">
+                                <button type="button" wire:click="cancelCashboxForm" class="btn btn-ghost rounded-2xl">Cancelar</button>
+                                <button type="submit" wire:loading.attr="disabled" wire:target="saveCashbox" class="btn btn-secondary rounded-2xl">
+                                    <span wire:loading.remove wire:target="saveCashbox">{{ $editingCashboxId ? 'Guardar cambios' : 'Crear caja' }}</span>
+                                    <span wire:loading wire:target="saveCashbox" class="loading loading-spinner loading-sm"></span>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <form method="dialog" class="modal-backdrop">
+                        <button type="button" wire:click="cancelCashboxForm">Cerrar</button>
+                    </form>
+                </dialog>
+            @endif
+
             @if($showOpenForm)
                 <div class="rounded-[1.5rem] border border-primary/15 bg-primary/5 p-4 shadow-sm sm:p-5">
                     <div class="flex items-center justify-between gap-3"><h3 class="text-xl font-black">Abrir caja</h3><button wire:click="cancelForms" class="btn btn-ghost">Cancelar</button></div>
@@ -51,6 +159,21 @@
                         <div class="md:col-span-3 flex justify-end"><button type="submit" class="btn btn-primary rounded-2xl">Abrir</button></div>
                     </form>
                 </div>
+            @endif
+
+            @if($pendingCashboxDelete)
+                <dialog class="modal modal-open">
+                    <div class="modal-box rounded-[1.75rem]">
+                        <h3 class="text-xl font-black">Eliminar caja</h3>
+                        <p class="mt-3 text-base-content/65">
+                            Vas a eliminar <span class="font-semibold">{{ $pendingCashboxDelete->nombre }}</span>. Si ya tiene aperturas, no se eliminara; desactivala desde editar.
+                        </p>
+                        <div class="modal-action">
+                            <button wire:click="cancelCashboxDelete" class="btn btn-ghost">Cancelar</button>
+                            <button wire:click="deleteCashbox" wire:loading.attr="disabled" class="btn btn-error">Eliminar</button>
+                        </div>
+                    </div>
+                </dialog>
             @endif
 
             @if($showMovementForm)
