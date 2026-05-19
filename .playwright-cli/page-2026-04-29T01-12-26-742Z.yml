@@ -1,0 +1,32 @@
+- generic [ref=e3]:
+  - generic [ref=e4]:
+    - generic [ref=e5]: Fortify + Spatie + DaisyUI
+    - heading "TecNova listo para autenticacion, roles y permisos." [level=1] [ref=e6]
+    - paragraph [ref=e7]: Acceso seguro con Fortify, interfaz con DaisyUI y autorizacion profesional con Spatie Permission.
+  - generic [ref=e9]:
+    - generic [ref=e10]:
+      - paragraph [ref=e11]: TecNova
+      - heading "Iniciar sesion" [level=2] [ref=e12]
+      - paragraph [ref=e13]: Accede con tu cuenta para continuar en el panel de TecNova.
+    - generic [ref=e14]:
+      - generic [ref=e15]:
+        - textbox "Correo electronico" [active] [ref=e16]:
+          - /placeholder: correo@empresa.com
+        - generic [ref=e17]: Correo electronico
+      - generic [ref=e18]:
+        - generic [ref=e19]:
+          - textbox "Mostrar contrasena Contrasena" [ref=e20]:
+            - /placeholder: "********"
+          - button "Mostrar contrasena" [ref=e21] [cursor=pointer]:
+            - img [ref=e22]
+        - generic: Contrasena
+      - generic [ref=e25]:
+        - generic [ref=e26] [cursor=pointer]:
+          - checkbox "Recordarme" [ref=e27]
+          - generic [ref=e28]: Recordarme
+        - link "Olvide mi contrasena" [ref=e29] [cursor=pointer]:
+          - /url: http://localhost:8000/forgot-password
+      - button "Iniciar sesion" [ref=e30] [cursor=pointer]
+    - generic [ref=e31]: o
+    - link "Crear cuenta" [ref=e32] [cursor=pointer]:
+      - /url: http://localhost:8000/register

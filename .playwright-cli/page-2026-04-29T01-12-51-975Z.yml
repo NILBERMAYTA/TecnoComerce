@@ -1,0 +1,756 @@
+- generic [ref=e2]:
+  - generic [ref=e4]:
+    - banner [ref=e5]:
+      - generic [ref=e6]:
+        - generic [ref=e7]:
+          - generic "open sidebar" [ref=e8] [cursor=pointer]:
+            - img [ref=e9]
+          - generic [ref=e12]:
+            - paragraph [ref=e13]: TecNova
+            - heading "Dashboard" [level=1] [ref=e14]
+        - generic [ref=e15]:
+          - button "3" [ref=e17] [cursor=pointer]:
+            - generic [ref=e18]:
+              - generic [ref=e19]: "3"
+              - img [ref=e20]
+          - generic [ref=e23] [cursor=pointer]:
+            - checkbox "Cambiar tema" [checked]
+            - img [ref=e24]
+            - img [ref=e26]
+          - generic [ref=e28]:
+            - paragraph [ref=e29]: Super Admin TecNova
+            - paragraph [ref=e30]: superadmin@tecnova.com
+          - button "SA" [ref=e32] [cursor=pointer]:
+            - generic [ref=e36]: SA
+    - main [ref=e37]:
+      - generic [ref=e40]:
+        - generic [ref=e42]:
+          - generic [ref=e45]:
+            - generic [ref=e46]:
+              - generic [ref=e47]: Super Admin
+              - generic [ref=e48]: Periodo 01/04/2026 - 29/04/2026
+            - generic [ref=e49]:
+              - paragraph [ref=e50]: TecnoComerce
+              - heading "Control comercial de productos, inventario y economia" [level=2] [ref=e51]
+              - paragraph [ref=e52]: Lectura consolidada de ventas confirmadas, margen, stock valorizado, compras, caja y compromisos con proveedores.
+            - generic [ref=e53]:
+              - generic [ref=e54]:
+                - paragraph [ref=e55]: Productos activos
+                - paragraph [ref=e56]: "32"
+                - paragraph [ref=e57]: 30 sin imagen
+              - generic [ref=e58]:
+                - paragraph [ref=e59]: Proveedores
+                - paragraph [ref=e60]: "14"
+                - paragraph [ref=e61]: 3 cuentas vencen en 7 dias
+              - generic [ref=e62]:
+                - paragraph [ref=e63]: Caja abierta
+                - paragraph [ref=e64]: "1"
+                - paragraph [ref=e65]: Flujo neto Bs 64,612.50
+              - generic [ref=e66]:
+                - paragraph [ref=e67]: Sin rotacion
+                - paragraph [ref=e68]: "22"
+                - paragraph [ref=e69]: Sin venta en 60 dias
+          - complementary [ref=e70]:
+            - generic [ref=e71]:
+              - generic [ref=e72]:
+                - paragraph [ref=e73]: Pulso mensual
+                - generic [ref=e74]:
+                  - generic [ref=e75]:
+                    - generic [ref=e76]: Ingresos
+                    - generic [ref=e77]: Bs 72,672.50
+                  - generic [ref=e78]:
+                    - generic [ref=e79]: Ganancia
+                    - generic [ref=e80]: Bs 18,714.50
+                  - generic [ref=e81]:
+                    - generic [ref=e82]: Inventario
+                    - generic [ref=e83]: Bs 184,796.15
+              - generic [ref=e84]:
+                - link "Productos" [ref=e85] [cursor=pointer]:
+                  - /url: http://localhost:8000/productos
+                - link "Ventas" [ref=e86] [cursor=pointer]:
+                  - /url: http://localhost:8000/ventas
+                - link "Reportes" [ref=e87] [cursor=pointer]:
+                  - /url: http://localhost:8000/reportes
+        - generic [ref=e88]:
+          - article [ref=e89]:
+            - generic [ref=e90]:
+              - generic [ref=e91]:
+                - paragraph [ref=e92]: Ingresos del mes
+                - paragraph [ref=e93]: Bs 72,672.50
+              - img [ref=e95]
+            - generic [ref=e98]:
+              - generic [ref=e99]: 29 ventas confirmadas
+              - generic [ref=e100]: +1,023.2% vs mes anterior
+          - article [ref=e101]:
+            - generic [ref=e102]:
+              - generic [ref=e103]:
+                - paragraph [ref=e104]: Ganancia bruta
+                - paragraph [ref=e105]: Bs 18,714.50
+              - img [ref=e107]
+            - generic [ref=e110]:
+              - generic [ref=e111]: Margen bruto 25.8%
+              - generic [ref=e112]: +1,068.2% vs mes anterior
+          - article [ref=e113]:
+            - generic [ref=e114]:
+              - generic [ref=e115]:
+                - paragraph [ref=e116]: Valor de inventario
+                - paragraph [ref=e117]: Bs 184,796.15
+              - img [ref=e119]
+            - generic [ref=e123]: 305 unidades disponibles
+          - article [ref=e124]:
+            - generic [ref=e125]:
+              - generic [ref=e126]:
+                - paragraph [ref=e127]: Cuentas por pagar
+                - paragraph [ref=e128]: Bs 62,196.30
+              - img [ref=e130]
+            - generic [ref=e134]: 1 vencidas
+          - article [ref=e135]:
+            - generic [ref=e136]:
+              - generic [ref=e137]:
+                - paragraph [ref=e138]: Compras del mes
+                - paragraph [ref=e139]: Bs 19,293.15
+              - img [ref=e141]
+            - generic [ref=e144]:
+              - generic [ref=e145]: 6 compras registradas
+              - generic [ref=e146]: "-31.4% vs mes anterior"
+          - article [ref=e147]:
+            - generic [ref=e148]:
+              - generic [ref=e149]:
+                - paragraph [ref=e150]: Flujo de caja
+                - paragraph [ref=e151]: Bs 64,612.50
+              - img [ref=e153]
+            - generic [ref=e157]: Ingresos 72,672.50 / egresos 8,060.00
+          - article [ref=e158]:
+            - generic [ref=e159]:
+              - generic [ref=e160]:
+                - paragraph [ref=e161]: Stock critico
+                - paragraph [ref=e162]: "13"
+              - img [ref=e164]
+            - generic [ref=e168]: Productos en o bajo minimo
+          - article [ref=e169]:
+            - generic [ref=e170]:
+              - generic [ref=e171]:
+                - paragraph [ref=e172]: Comisiones pendientes
+                - paragraph [ref=e173]: Bs 1,584.63
+              - img [ref=e175]
+            - generic [ref=e179]: Por liquidar a vendedores
+        - generic [ref=e180]:
+          - article [ref=e181]:
+            - generic [ref=e182]:
+              - generic [ref=e183]:
+                - paragraph [ref=e184]: Ventas
+                - heading "Ingreso mensual" [level=3] [ref=e185]
+              - generic [ref=e186]: 6 meses
+            - img "Ingresos por mes" [ref=e188]
+            - generic [ref=e203]:
+              - generic [ref=e204]:
+                - paragraph [ref=e205]: Nov 25
+                - paragraph [ref=e206]: Bs 13,905.96
+                - paragraph [ref=e207]: Bs 2,840.96
+              - generic [ref=e208]:
+                - paragraph [ref=e209]: Dic 25
+                - paragraph [ref=e210]: Bs 23,466.04
+                - paragraph [ref=e211]: Bs 5,767.04
+              - generic [ref=e212]:
+                - paragraph [ref=e213]: Ene 26
+                - paragraph [ref=e214]: Bs 11,771.80
+                - paragraph [ref=e215]: Bs 3,381.80
+              - generic [ref=e216]:
+                - paragraph [ref=e217]: Feb 26
+                - paragraph [ref=e218]: Bs 11,926.68
+                - paragraph [ref=e219]: Bs 2,867.68
+              - generic [ref=e220]:
+                - paragraph [ref=e221]: Mar 26
+                - paragraph [ref=e222]: Bs 6,469.99
+                - paragraph [ref=e223]: Bs 1,601.99
+              - generic [ref=e224]:
+                - paragraph [ref=e225]: Abr 26
+                - paragraph [ref=e226]: Bs 72,672.50
+                - paragraph [ref=e227]: Bs 18,714.50
+          - article [ref=e228]:
+            - generic [ref=e229]:
+              - generic [ref=e230]:
+                - paragraph [ref=e231]: Ultimos 14 dias
+                - heading "Ritmo diario" [level=3] [ref=e232]
+              - generic [ref=e233]: 31/03/2026 - 29/04/2026
+            - generic [ref=e234]:
+              - generic [ref=e235]:
+                - generic: 16/04 - Bs 7,896.79
+                - paragraph [ref=e236]: "16"
+              - generic [ref=e237]:
+                - generic: 17/04 - Bs 5,217.66
+                - paragraph [ref=e238]: "17"
+              - generic [ref=e239]:
+                - generic: 18/04 - Bs 5,384.96
+                - paragraph [ref=e240]: "18"
+              - generic [ref=e241]:
+                - generic: 19/04 - Bs 3,310.92
+                - paragraph [ref=e242]: "19"
+              - generic [ref=e243]:
+                - generic: 20/04 - Bs 7,001.38
+                - paragraph [ref=e244]: "20"
+              - generic [ref=e245]:
+                - generic: 21/04 - Bs 4,528.42
+                - paragraph [ref=e246]: "21"
+              - generic [ref=e247]:
+                - generic: 22/04 - Bs 4,281.44
+                - paragraph [ref=e248]: "22"
+              - generic [ref=e249]:
+                - generic: 23/04 - Bs 2,267.62
+                - paragraph [ref=e250]: "23"
+              - generic [ref=e251]:
+                - generic: 24/04 - Bs 5,668.48
+                - paragraph [ref=e252]: "24"
+              - generic [ref=e253]:
+                - generic: 25/04 - Bs 3,619.03
+                - paragraph [ref=e254]: "25"
+              - generic [ref=e255]:
+                - generic: 26/04 - Bs 974.40
+                - paragraph [ref=e256]: "26"
+              - generic [ref=e257]:
+                - generic: 27/04 - Bs 1,464.86
+                - paragraph [ref=e258]: "27"
+              - generic [ref=e259]:
+                - generic: 28/04 - Bs 3,592.48
+                - paragraph [ref=e260]: "28"
+              - generic [ref=e261]:
+                - generic: 29/04 - Bs 0.00
+                - paragraph [ref=e262]: "29"
+        - generic [ref=e263]:
+          - article [ref=e264]:
+            - generic [ref=e265]:
+              - generic [ref=e266]:
+                - paragraph [ref=e267]: Productos
+                - heading "Mas vendidos por valor" [level=3] [ref=e268]
+              - link "Catalogo" [ref=e269] [cursor=pointer]:
+                - /url: http://localhost:8000/productos
+            - table [ref=e271]:
+              - rowgroup [ref=e272]:
+                - row "Producto Unid. Venta Margen" [ref=e273]:
+                  - columnheader "Producto" [ref=e274]
+                  - columnheader "Unid." [ref=e275]
+                  - columnheader "Venta" [ref=e276]
+                  - columnheader "Margen" [ref=e277]
+              - rowgroup [ref=e278]:
+                - row "AP Apple Watch SE DASH-0028 - Demo Computacion 10 Bs 16,352.00 31.2%" [ref=e279]:
+                  - cell "AP Apple Watch SE DASH-0028 - Demo Computacion" [ref=e280]:
+                    - generic [ref=e281]:
+                      - generic [ref=e282]: AP
+                      - generic [ref=e283]:
+                        - paragraph [ref=e284]: Apple Watch SE
+                        - paragraph [ref=e285]: DASH-0028 - Demo Computacion
+                  - cell "10" [ref=e286]
+                  - cell "Bs 16,352.00" [ref=e287]
+                  - cell "31.2%" [ref=e288]:
+                    - generic [ref=e289]: 31.2%
+                - row "AU Auricular Interno DASH-0025 - Demo Celulares 7 Bs 11,036.20 27.3%" [ref=e290]:
+                  - cell "AU Auricular Interno DASH-0025 - Demo Celulares" [ref=e291]:
+                    - generic [ref=e292]:
+                      - generic [ref=e293]: AU
+                      - generic [ref=e294]:
+                        - paragraph [ref=e295]: Auricular Interno
+                        - paragraph [ref=e296]: DASH-0025 - Demo Celulares
+                  - cell "7" [ref=e297]
+                  - cell "Bs 11,036.20" [ref=e298]
+                  - cell "27.3%" [ref=e299]:
+                    - generic [ref=e300]: 27.3%
+                - row "PO Power Bank 20000 DASH-0010 - Demo Computacion 10 Bs 8,456.00 28.6%" [ref=e301]:
+                  - cell "PO Power Bank 20000 DASH-0010 - Demo Computacion" [ref=e302]:
+                    - generic [ref=e303]:
+                      - generic [ref=e304]: PO
+                      - generic [ref=e305]:
+                        - paragraph [ref=e306]: Power Bank 20000
+                        - paragraph [ref=e307]: DASH-0010 - Demo Computacion
+                  - cell "10" [ref=e308]
+                  - cell "Bs 8,456.00" [ref=e309]
+                  - cell "28.6%" [ref=e310]:
+                    - generic [ref=e311]: 28.6%
+                - row "BA Bateria Xiaomi DASH-0022 - Demo Computacion 8 Bs 8,318.72 22.3%" [ref=e312]:
+                  - cell "BA Bateria Xiaomi DASH-0022 - Demo Computacion" [ref=e313]:
+                    - generic [ref=e314]:
+                      - generic [ref=e315]: BA
+                      - generic [ref=e316]:
+                        - paragraph [ref=e317]: Bateria Xiaomi
+                        - paragraph [ref=e318]: DASH-0022 - Demo Computacion
+                  - cell "8" [ref=e319]
+                  - cell "Bs 8,318.72" [ref=e320]
+                  - cell "22.3%" [ref=e321]:
+                    - generic [ref=e322]: 22.3%
+                - row "LA Laptop HP 14 DASH-0016 - Demo Computacion 8 Bs 6,734.40 18.0%" [ref=e323]:
+                  - cell "LA Laptop HP 14 DASH-0016 - Demo Computacion" [ref=e324]:
+                    - generic [ref=e325]:
+                      - generic [ref=e326]: LA
+                      - generic [ref=e327]:
+                        - paragraph [ref=e328]: Laptop HP 14
+                        - paragraph [ref=e329]: DASH-0016 - Demo Computacion
+                  - cell "8" [ref=e330]
+                  - cell "Bs 6,734.40" [ref=e331]
+                  - cell "18.0%" [ref=e332]:
+                    - generic [ref=e333]: 18.0%
+                - row "RO Router Mesh DASH-0019 - Demo Celulares 7 Bs 6,567.68 21.9%" [ref=e334]:
+                  - cell "RO Router Mesh DASH-0019 - Demo Celulares" [ref=e335]:
+                    - generic [ref=e336]:
+                      - generic [ref=e337]: RO
+                      - generic [ref=e338]:
+                        - paragraph [ref=e339]: Router Mesh
+                        - paragraph [ref=e340]: DASH-0019 - Demo Celulares
+                  - cell "7" [ref=e341]
+                  - cell "Bs 6,567.68" [ref=e342]
+                  - cell "21.9%" [ref=e343]:
+                    - generic [ref=e344]: 21.9%
+                - row "MO Moto G84 DASH-0004 - Demo Computacion 10 Bs 5,580.80 21.9%" [ref=e345]:
+                  - cell "MO Moto G84 DASH-0004 - Demo Computacion" [ref=e346]:
+                    - generic [ref=e347]:
+                      - generic [ref=e348]: MO
+                      - generic [ref=e349]:
+                        - paragraph [ref=e350]: Moto G84
+                        - paragraph [ref=e351]: DASH-0004 - Demo Computacion
+                  - cell "10" [ref=e352]
+                  - cell "Bs 5,580.80" [ref=e353]
+                  - cell "21.9%" [ref=e354]:
+                    - generic [ref=e355]: 21.9%
+                - row "CA Cargador Rapido 33W DASH-0007 - Demo Celulares 7 Bs 5,262.18 25.4%" [ref=e356]:
+                  - cell "CA Cargador Rapido 33W DASH-0007 - Demo Celulares" [ref=e357]:
+                    - generic [ref=e358]:
+                      - generic [ref=e359]: CA
+                      - generic [ref=e360]:
+                        - paragraph [ref=e361]: Cargador Rapido 33W
+                        - paragraph [ref=e362]: DASH-0007 - Demo Celulares
+                  - cell "7" [ref=e363]
+                  - cell "Bs 5,262.18" [ref=e364]
+                  - cell "25.4%" [ref=e365]:
+                    - generic [ref=e366]: 25.4%
+          - article [ref=e367]:
+            - generic [ref=e368]:
+              - generic [ref=e369]:
+                - paragraph [ref=e370]: Inventario
+                - heading "Capital en stock" [level=3] [ref=e371]
+              - link "Inventario" [ref=e372] [cursor=pointer]:
+                - /url: http://localhost:8000/inventario
+            - generic [ref=e373]:
+              - generic [ref=e375]:
+                - generic [ref=e376]:
+                  - paragraph [ref=e377]: Flex Power iPhone
+                  - paragraph [ref=e378]: Demo Repuestos - 28 unidades
+                - paragraph [ref=e379]: Bs 31,248.00
+              - generic [ref=e383]:
+                - generic [ref=e384]:
+                  - paragraph [ref=e385]: Modulo Carga Tipo C
+                  - paragraph [ref=e386]: Demo Smart Home - 18 unidades
+                - paragraph [ref=e387]: Bs 19,242.00
+              - generic [ref=e391]:
+                - generic [ref=e392]:
+                  - paragraph [ref=e393]: Laptop HP 14
+                  - paragraph [ref=e394]: Demo Computacion - 26 unidades
+                - paragraph [ref=e395]: Bs 19,240.00
+              - generic [ref=e399]:
+                - generic [ref=e400]:
+                  - paragraph [ref=e401]: Pantalla Samsung A12
+                  - paragraph [ref=e402]: Demo Audio - 16 unidades
+                - paragraph [ref=e403]: Bs 15,600.00
+              - generic [ref=e407]:
+                - generic [ref=e408]:
+                  - paragraph [ref=e409]: Memoria MicroSD 128GB
+                  - paragraph [ref=e410]: Demo Accesorios - 15 unidades
+                - paragraph [ref=e411]: Bs 13,920.00
+              - generic [ref=e415]:
+                - generic [ref=e416]:
+                  - paragraph [ref=e417]: Router Mesh
+                  - paragraph [ref=e418]: Demo Celulares - 14 unidades
+                - paragraph [ref=e419]: Bs 12,334.00
+        - generic [ref=e422]:
+          - article [ref=e423]:
+            - generic [ref=e424]:
+              - paragraph [ref=e425]: Alertas
+              - heading "Stock bajo minimo" [level=3] [ref=e426]
+            - generic [ref=e427]:
+              - generic [ref=e428]:
+                - generic [ref=e429]:
+                  - paragraph [ref=e430]: Apple Watch SE
+                  - paragraph [ref=e431]: DASH-0028 - minimo 4
+                - generic [ref=e432]: 0 disp.
+              - generic [ref=e433]:
+                - generic [ref=e434]:
+                  - paragraph [ref=e435]: Auricular Interno
+                  - paragraph [ref=e436]: DASH-0025 - minimo 10
+                - generic [ref=e437]: 0 disp.
+              - generic [ref=e438]:
+                - generic [ref=e439]:
+                  - paragraph [ref=e440]: SSD 1TB NVMe
+                  - paragraph [ref=e441]: DASH-0030 - minimo 6
+                - generic [ref=e442]: 0 disp.
+              - generic [ref=e443]:
+                - generic [ref=e444]:
+                  - paragraph [ref=e445]: Redmi Pad SE
+                  - paragraph [ref=e446]: DASH-0027 - minimo 12
+                - generic [ref=e447]: 0 disp.
+              - generic [ref=e448]:
+                - generic [ref=e449]:
+                  - paragraph [ref=e450]: Monitor 24 pulgadas
+                  - paragraph [ref=e451]: DASH-0029 - minimo 5
+                - generic [ref=e452]: 0 disp.
+              - generic [ref=e453]:
+                - generic [ref=e454]:
+                  - paragraph [ref=e455]: Galaxy A35 5G
+                  - paragraph [ref=e456]: DASH-0001 - minimo 4
+                - generic [ref=e457]: 0 disp.
+              - generic [ref=e458]:
+                - generic [ref=e459]:
+                  - paragraph [ref=e460]: Galaxy S23 FE
+                  - paragraph [ref=e461]: DASH-0026 - minimo 11
+                - generic [ref=e462]: 0 disp.
+              - generic [ref=e463]:
+                - generic [ref=e464]:
+                  - paragraph [ref=e465]: Bateria Xiaomi
+                  - paragraph [ref=e466]: DASH-0022 - minimo 7
+                - generic [ref=e467]: 0 disp.
+          - article [ref=e468]:
+            - generic [ref=e469]:
+              - generic [ref=e470]:
+                - paragraph [ref=e471]: Categorias
+                - heading "Distribucion de valor" [level=3] [ref=e472]
+              - generic [ref=e473]: 32 productos
+            - generic [ref=e474]:
+              - generic [ref=e476]:
+                - generic [ref=e477]:
+                  - paragraph [ref=e478]: Demo Repuestos
+                  - paragraph [ref=e479]: 5 productos - 67 unidades
+                - paragraph [ref=e480]: Bs 47,700.00
+              - generic [ref=e484]:
+                - generic [ref=e485]:
+                  - paragraph [ref=e486]: Demo Smart Home
+                  - paragraph [ref=e487]: 5 productos - 45 unidades
+                - paragraph [ref=e488]: Bs 30,339.00
+              - generic [ref=e492]:
+                - generic [ref=e493]:
+                  - paragraph [ref=e494]: Demo Celulares
+                  - paragraph [ref=e495]: 5 productos - 51 unidades
+                - paragraph [ref=e496]: Bs 28,011.00
+              - generic [ref=e500]:
+                - generic [ref=e501]:
+                  - paragraph [ref=e502]: Demo Computacion
+                  - paragraph [ref=e503]: 5 productos - 48 unidades
+                - paragraph [ref=e504]: Bs 26,214.00
+              - generic [ref=e508]:
+                - generic [ref=e509]:
+                  - paragraph [ref=e510]: Demo Accesorios
+                  - paragraph [ref=e511]: 5 productos - 40 unidades
+                - paragraph [ref=e512]: Bs 24,712.00
+              - generic [ref=e516]:
+                - generic [ref=e517]:
+                  - paragraph [ref=e518]: Demo Audio
+                  - paragraph [ref=e519]: 5 productos - 29 unidades
+                - paragraph [ref=e520]: Bs 18,687.00
+        - generic [ref=e523]:
+          - article [ref=e524]:
+            - generic [ref=e525]:
+              - paragraph [ref=e526]: Proveedores
+              - heading "Deuda concentrada" [level=3] [ref=e527]
+            - generic [ref=e528]:
+              - generic [ref=e530]:
+                - paragraph [ref=e531]: Demo Proveedor 06
+                - paragraph [ref=e532]: Bs 9,170.00
+              - generic [ref=e536]:
+                - paragraph [ref=e537]: Demo Proveedor 05
+                - paragraph [ref=e538]: Bs 8,500.00
+              - generic [ref=e542]:
+                - paragraph [ref=e543]: Demo Proveedor 03
+                - paragraph [ref=e544]: Bs 7,160.00
+              - generic [ref=e548]:
+                - paragraph [ref=e549]: Demo Proveedor 02
+                - paragraph [ref=e550]: Bs 6,490.00
+              - generic [ref=e554]:
+                - paragraph [ref=e555]: Demo Proveedor 04
+                - paragraph [ref=e556]: Bs 5,089.50
+              - generic [ref=e560]:
+                - paragraph [ref=e561]: Demo Proveedor 12
+                - paragraph [ref=e562]: Bs 4,585.00
+          - article [ref=e565]:
+            - generic [ref=e566]:
+              - paragraph [ref=e567]: Caja
+              - heading "Flujo operativo" [level=3] [ref=e568]
+            - generic [ref=e569]:
+              - generic [ref=e570]:
+                - paragraph [ref=e571]: Ingresos
+                - paragraph [ref=e572]: Bs 72,672.50
+              - generic [ref=e573]:
+                - paragraph [ref=e574]: Egresos
+                - paragraph [ref=e575]: Bs 8,060.00
+              - generic [ref=e576]:
+                - paragraph [ref=e577]: Neto
+                - paragraph [ref=e578]: Bs 64,612.50
+          - article [ref=e579]:
+            - generic [ref=e580]:
+              - paragraph [ref=e581]: Lotes
+              - heading "Estado del stock" [level=3] [ref=e582]
+            - generic [ref=e583]:
+              - generic [ref=e584]:
+                - generic [ref=e585]:
+                  - paragraph [ref=e586]: activo
+                  - paragraph [ref=e587]: 305 unidades
+                - paragraph [ref=e588]: Bs 184,796.15
+              - generic [ref=e589]:
+                - generic [ref=e590]:
+                  - paragraph [ref=e591]: agotado
+                  - paragraph [ref=e592]: 0 unidades
+                - paragraph [ref=e593]: Bs 0.00
+        - generic [ref=e594]:
+          - article [ref=e595]:
+            - generic [ref=e596]:
+              - generic [ref=e597]:
+                - paragraph [ref=e598]: Ventas
+                - heading "Movimientos recientes" [level=3] [ref=e599]
+              - link "Ver ventas" [ref=e600] [cursor=pointer]:
+                - /url: http://localhost:8000/ventas
+            - table [ref=e602]:
+              - rowgroup [ref=e603]:
+                - row "Venta Cliente Total Ganancia" [ref=e604]:
+                  - columnheader "Venta" [ref=e605]
+                  - columnheader "Cliente" [ref=e606]
+                  - columnheader "Total" [ref=e607]
+                  - columnheader "Ganancia" [ref=e608]
+              - rowgroup [ref=e609]:
+                - row "#75 29/04 14:38 Cliente Demo 15 Bs 2,833.86 Bs 892.86" [ref=e610]:
+                  - cell "#75 29/04 14:38" [ref=e611]:
+                    - paragraph [ref=e612]: "#75"
+                    - paragraph [ref=e613]: 29/04 14:38
+                  - cell "Cliente Demo 15" [ref=e614]
+                  - cell "Bs 2,833.86" [ref=e615]
+                  - cell "Bs 892.86" [ref=e616]
+                - row "#76 28/04 15:45 Cliente Demo 16 Bs 3,367.20 Bs 607.20" [ref=e617]:
+                  - cell "#76 28/04 15:45" [ref=e618]:
+                    - paragraph [ref=e619]: "#76"
+                    - paragraph [ref=e620]: 28/04 15:45
+                  - cell "Cliente Demo 16" [ref=e621]
+                  - cell "Bs 3,367.20" [ref=e622]
+                  - cell "Bs 607.20" [ref=e623]
+                - row "#62 28/04 10:07 Cliente Demo 02 Bs 225.28 Bs 49.28" [ref=e624]:
+                  - cell "#62 28/04 10:07" [ref=e625]:
+                    - paragraph [ref=e626]: "#62"
+                    - paragraph [ref=e627]: 28/04 10:07
+                  - cell "Cliente Demo 02" [ref=e628]
+                  - cell "Bs 225.28" [ref=e629]
+                  - cell "Bs 49.28" [ref=e630]
+                - row "#77 27/04 16:52 Cliente Demo 17 Bs 938.24 Bs 205.24" [ref=e631]:
+                  - cell "#77 27/04 16:52" [ref=e632]:
+                    - paragraph [ref=e633]: "#77"
+                    - paragraph [ref=e634]: 27/04 16:52
+                  - cell "Cliente Demo 17" [ref=e635]
+                  - cell "Bs 938.24" [ref=e636]
+                  - cell "Bs 205.24" [ref=e637]
+                - row "#63 27/04 11:14 Cliente Demo 03 Bs 526.62 Bs 133.62" [ref=e638]:
+                  - cell "#63 27/04 11:14" [ref=e639]:
+                    - paragraph [ref=e640]: "#63"
+                    - paragraph [ref=e641]: 27/04 11:14
+                  - cell "Cliente Demo 03" [ref=e642]
+                  - cell "Bs 526.62" [ref=e643]
+                  - cell "Bs 133.62" [ref=e644]
+                - row "#64 26/04 12:21 Cliente Demo 04 Bs 974.40 Bs 278.40" [ref=e645]:
+                  - cell "#64 26/04 12:21" [ref=e646]:
+                    - paragraph [ref=e647]: "#64"
+                    - paragraph [ref=e648]: 26/04 12:21
+                  - cell "Cliente Demo 04" [ref=e649]
+                  - cell "Bs 974.40" [ref=e650]
+                  - cell "Bs 278.40" [ref=e651]
+          - article [ref=e652]:
+            - generic [ref=e653]:
+              - generic [ref=e654]:
+                - paragraph [ref=e655]: Compras
+                - heading "Ingreso de mercaderia" [level=3] [ref=e656]
+              - link "Ver compras" [ref=e657] [cursor=pointer]:
+                - /url: http://localhost:8000/compras
+            - table [ref=e659]:
+              - rowgroup [ref=e660]:
+                - row "Compra Proveedor Estado Total" [ref=e661]:
+                  - columnheader "Compra" [ref=e662]
+                  - columnheader "Proveedor" [ref=e663]
+                  - columnheader "Estado" [ref=e664]
+                  - columnheader "Total" [ref=e665]
+              - rowgroup [ref=e666]:
+                - row "#27 29/04 10:15 Demo Proveedor 01 pagado Bs 271.60" [ref=e667]:
+                  - cell "#27 29/04 10:15" [ref=e668]:
+                    - paragraph [ref=e669]: "#27"
+                    - paragraph [ref=e670]: 29/04 10:15
+                  - cell "Demo Proveedor 01" [ref=e671]
+                  - cell "pagado" [ref=e672]:
+                    - generic [ref=e673]: pagado
+                  - cell "Bs 271.60" [ref=e674]
+                - row "#2 23/04 00:23 Irma Import pendiente Bs 1,907.55" [ref=e675]:
+                  - cell "#2 23/04 00:23" [ref=e676]:
+                    - paragraph [ref=e677]: "#2"
+                    - paragraph [ref=e678]: 23/04 00:23
+                  - cell "Irma Import" [ref=e679]
+                  - cell "pendiente" [ref=e680]:
+                    - generic [ref=e681]: pendiente
+                  - cell "Bs 1,907.55" [ref=e682]
+                - row "#1 23/04 00:21 Laura pagado Bs 7,225.60" [ref=e683]:
+                  - cell "#1 23/04 00:21" [ref=e684]:
+                    - paragraph [ref=e685]: "#1"
+                    - paragraph [ref=e686]: 23/04 00:21
+                  - cell "Laura" [ref=e687]
+                  - cell "pagado" [ref=e688]:
+                    - generic [ref=e689]: pagado
+                  - cell "Bs 7,225.60" [ref=e690]
+                - row "#28 22/04 11:15 Demo Proveedor 02 parcial Bs 902.00" [ref=e691]:
+                  - cell "#28 22/04 11:15" [ref=e692]:
+                    - paragraph [ref=e693]: "#28"
+                    - paragraph [ref=e694]: 22/04 11:15
+                  - cell "Demo Proveedor 02" [ref=e695]
+                  - cell "parcial" [ref=e696]:
+                    - generic [ref=e697]: parcial
+                  - cell "Bs 902.00" [ref=e698]
+                - row "#29 15/04 12:15 Demo Proveedor 03 pendiente Bs 1,806.00" [ref=e699]:
+                  - cell "#29 15/04 12:15" [ref=e700]:
+                    - paragraph [ref=e701]: "#29"
+                    - paragraph [ref=e702]: 15/04 12:15
+                  - cell "Demo Proveedor 03" [ref=e703]
+                  - cell "pendiente" [ref=e704]:
+                    - generic [ref=e705]: pendiente
+                  - cell "Bs 1,806.00" [ref=e706]
+                - row "#30 08/04 13:15 Demo Proveedor 04 pagado Bs 2,992.00" [ref=e707]:
+                  - cell "#30 08/04 13:15" [ref=e708]:
+                    - paragraph [ref=e709]: "#30"
+                    - paragraph [ref=e710]: 08/04 13:15
+                  - cell "Demo Proveedor 04" [ref=e711]
+                  - cell "pagado" [ref=e712]:
+                    - generic [ref=e713]: pagado
+                  - cell "Bs 2,992.00" [ref=e714]
+  - generic [ref=e715]:
+    - generic "close sidebar"
+    - complementary [ref=e716]:
+      - generic [ref=e717]:
+        - img "TecNova" [ref=e721]
+        - generic [ref=e722]:
+          - generic [ref=e723]:
+            - paragraph [ref=e725]: Base
+            - list [ref=e726]:
+              - listitem [ref=e727]:
+                - link "Dashboard" [ref=e728] [cursor=pointer]:
+                  - /url: http://localhost:8000/dashboard
+                  - img [ref=e730]
+                  - generic [ref=e733]: Dashboard
+          - generic [ref=e734]:
+            - paragraph [ref=e736]: Fase 0
+            - list [ref=e737]:
+              - listitem [ref=e738]:
+                - link "Usuarios" [ref=e739] [cursor=pointer]:
+                  - /url: http://localhost:8000/usuarios
+                  - img [ref=e741]
+                  - generic [ref=e746]: Usuarios
+              - listitem [ref=e747]:
+                - link "Roles y permisos" [ref=e748] [cursor=pointer]:
+                  - /url: http://localhost:8000/roles-permisos
+                  - img [ref=e750]
+                  - generic [ref=e752]: Roles y permisos
+          - generic [ref=e753]:
+            - paragraph [ref=e755]: Operacion
+            - list [ref=e756]:
+              - listitem [ref=e757]:
+                - link "Productos" [ref=e758] [cursor=pointer]:
+                  - /url: http://localhost:8000/productos
+                  - img [ref=e760]
+                  - generic [ref=e763]: Productos
+              - listitem [ref=e764]:
+                - link "Compras" [ref=e765] [cursor=pointer]:
+                  - /url: http://localhost:8000/compras
+                  - img [ref=e767]
+                  - generic [ref=e770]: Compras
+              - listitem [ref=e771]:
+                - link "Ctas por pagar" [ref=e772] [cursor=pointer]:
+                  - /url: http://localhost:8000/cuentas-por-pagar
+                  - img [ref=e774]
+                  - generic [ref=e778]: Ctas por pagar
+              - listitem [ref=e779]:
+                - link "Proveedores" [ref=e780] [cursor=pointer]:
+                  - /url: http://localhost:8000/proveedores
+                  - img [ref=e782]
+                  - generic [ref=e787]: Proveedores
+              - listitem [ref=e788]:
+                - link "Inventario" [ref=e789] [cursor=pointer]:
+                  - /url: http://localhost:8000/inventario
+                  - img [ref=e791]
+                  - generic [ref=e795]: Inventario
+              - listitem [ref=e796]:
+                - link "Prestamos" [ref=e797] [cursor=pointer]:
+                  - /url: http://localhost:8000/prestamos-inventario
+                  - img [ref=e799]
+                  - generic [ref=e802]: Prestamos
+              - listitem [ref=e803]:
+                - link "Clientes" [ref=e804] [cursor=pointer]:
+                  - /url: http://localhost:8000/clientes
+                  - img [ref=e806]
+                  - generic [ref=e809]: Clientes
+              - listitem [ref=e810]:
+                - link "Ventas" [ref=e811] [cursor=pointer]:
+                  - /url: http://localhost:8000/ventas
+                  - img [ref=e813]
+                  - generic [ref=e816]: Ventas
+              - listitem [ref=e817]:
+                - link "Celulares" [ref=e818] [cursor=pointer]:
+                  - /url: http://localhost:8000/celulares
+                  - img [ref=e820]
+                  - generic [ref=e822]: Celulares
+              - listitem [ref=e823]:
+                - link "Caja" [ref=e824] [cursor=pointer]:
+                  - /url: http://localhost:8000/caja
+                  - img [ref=e826]
+                  - generic [ref=e830]: Caja
+          - generic [ref=e831]:
+            - paragraph [ref=e833]: Control
+            - list [ref=e834]:
+              - listitem [ref=e835]:
+                - link "Comisiones" [ref=e836] [cursor=pointer]:
+                  - /url: http://localhost:8000/comisiones
+                  - img [ref=e838]
+                  - generic [ref=e842]: Comisiones
+              - listitem [ref=e843]:
+                - link "Reportes" [ref=e844] [cursor=pointer]:
+                  - /url: http://localhost:8000/reportes
+                  - img [ref=e846]
+                  - generic [ref=e849]: Reportes
+              - listitem [ref=e850]:
+                - link "Auditoria" [ref=e851] [cursor=pointer]:
+                  - /url: http://localhost:8000/auditoria
+                  - img [ref=e853]
+                  - generic [ref=e855]: Auditoria
+              - listitem [ref=e856]:
+                - link "Reglas comision" [ref=e857] [cursor=pointer]:
+                  - /url: http://localhost:8000/reglas-comision
+                  - img [ref=e859]
+                  - generic [ref=e863]: Reglas comision
+              - listitem [ref=e864]:
+                - link "Configuracion" [ref=e865] [cursor=pointer]:
+                  - /url: http://localhost:8000/configuracion
+                  - img [ref=e867]
+                  - generic [ref=e870]: Configuracion
+          - generic [ref=e871]:
+            - paragraph [ref=e873]: Catalogos
+            - list [ref=e874]:
+              - listitem [ref=e875]:
+                - link "Categorias" [ref=e876] [cursor=pointer]:
+                  - /url: http://localhost:8000/configuracion/categorias-producto
+                  - img [ref=e878]
+                  - generic [ref=e881]: Categorias
+              - listitem [ref=e882]:
+                - link "Marcas" [ref=e883] [cursor=pointer]:
+                  - /url: http://localhost:8000/configuracion/marcas
+                  - img [ref=e885]
+                  - generic [ref=e888]: Marcas
+              - listitem [ref=e889]:
+                - link "Metodos de pago" [ref=e890] [cursor=pointer]:
+                  - /url: http://localhost:8000/configuracion/metodos-pago
+                  - img [ref=e892]
+                  - generic [ref=e896]: Metodos de pago
+              - listitem [ref=e897]:
+                - link "Tipos proveedor" [ref=e898] [cursor=pointer]:
+                  - /url: http://localhost:8000/configuracion/tipos-proveedor
+                  - img [ref=e900]
+                  - generic [ref=e905]: Tipos proveedor
+              - listitem [ref=e906]:
+                - link "Monedas" [ref=e907] [cursor=pointer]:
+                  - /url: http://localhost:8000/configuracion/monedas
+                  - img [ref=e909]
+                  - generic [ref=e913]: Monedas
+        - generic [ref=e916] [cursor=pointer]:
+          - img [ref=e917]
+          - generic [ref=e919]: Contraer menu

@@ -1,0 +1,6 @@
+[  201657ms] [LOG] [vite] server connection lost. Polling for restart... @ http://[::1]:5173/@vite/client:968
+[ 3801689ms] [ERROR] Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED @ http://[::1]:5173/resources/js/app.js:0
+[ 3801690ms] [ERROR] Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED @ http://[::1]:5173/@vite/client:0
+[ 3801691ms] [ERROR] Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED @ http://[::1]:5173/resources/css/app.css:0
+[ 3801691ms] [ERROR] Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED @ http://localhost:8000/logo.png:0
+[ 3803634ms] [ERROR] Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED @ http://localhost:8000/favicon.ico:0

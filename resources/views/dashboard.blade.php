@@ -143,7 +143,7 @@
                     <div class="flex items-start justify-between gap-4">
                         <div class="min-w-0">
                             <p class="text-sm font-medium text-base-content/55">{{ $card['label'] }}</p>
-                            <p class="mt-3 truncate text-2xl font-black tracking-tight sm:text-3xl {{ $classes['value'] }}">
+                            <p class="mt-3 text-2xl font-black tracking-tight {{ $classes['value'] }}">
                                 {{ $metric($card['value'], $card['format']) }}
                             </p>
                         </div>
@@ -221,7 +221,7 @@
                     @foreach ($dailySales as $day)
                         @php($height = $day['sales'] > 0 ? max(7, ($day['sales'] / $dailyMax) * 100) : 3)
                         <div class="flex h-full min-w-0 flex-1 flex-col justify-end gap-2">
-                            <div class="tooltip tooltip-top" data-tip="{{ $day['label'] }} - {{ $money($day['sales']) }}">
+                            <div class="tooltip tooltip-top flex h-full items-end" data-tip="{{ $day['label'] }} - {{ $money($day['sales']) }}">
                                 <div class="mx-auto w-full max-w-8 rounded-t-xl bg-primary/75 transition-all duration-200 hover:bg-primary" style="height: {{ $height }}%;"></div>
                             </div>
                             <p class="truncate text-center text-[0.65rem] text-base-content/45">{{ substr($day['label'], 0, 2) }}</p>

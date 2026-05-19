@@ -27,16 +27,19 @@
                 @forelse ($productos as $producto)
                     @php($cover = $producto->imagenPrincipal ? app(\App\Services\MediaStorageService::class)->productImageUrl($producto->imagenPrincipal) : null)
                     <div class="card border border-base-300/70 bg-base-100 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-lg">
-                        <div class="relative overflow-hidden rounded-t-[1.25rem] bg-base-200">
+                        <div class="relative w-full overflow-hidden rounded-t-[1.25rem] bg-base-200">
                             @if ($cover)
                                 <img src="{{ $cover }}" alt="{{ $producto->nombre }}" class="h-48 w-full object-cover" />
                             @else
-                                <div class="flex h-48 w-full items-center justify-center bg-base-200 text-6xl font-black text-base-content/20">
-                                    {{ strtoupper(substr($producto->nombre, 0, 2)) }}
+                                <div class="flex h-48 w-full flex-col items-center justify-center gap-3 bg-gradient-to-br from-base-200 via-base-100 to-primary/10 px-6 text-center">
+                                    <div class="flex size-20 items-center justify-center rounded-3xl border border-base-300/70 bg-base-100/80 text-3xl font-black text-base-content/30 shadow-sm">
+                                        {{ strtoupper(substr($producto->nombre, 0, 2)) }}
+                                    </div>
+                                    <span class="badge badge-ghost bg-base-100/80 text-base-content/55">Sin imagen</span>
                                 </div>
                             @endif
                             <div class="absolute inset-x-0 top-0 flex items-center justify-between p-4">
-                                <span class="badge badge-neutral badge-soft">{{ $producto->codigo_interno }}</span>
+                                <span class="badge badge-neutral badge-soft max-w-[9rem] truncate">{{ $producto->codigo_interno }}</span>
                                 <span class="badge {{ $producto->activo ? 'badge-success badge-soft' : 'badge-ghost bg-base-100/80' }}">{{ $producto->activo ? 'Activo' : 'Inactivo' }}</span>
                             </div>
                         </div>
@@ -88,17 +91,20 @@
                         @foreach ($productos as $producto)
                             @php($cover = $producto->imagenPrincipal ? app(\App\Services\MediaStorageService::class)->productImageUrl($producto->imagenPrincipal) : null)
                             <div>
-                                <figure class="card h-full rounded-[1.75rem] border border-base-300/70 bg-base-100 shadow-md transition-all duration-200 hover:-translate-y-1 hover:shadow-xl">
-                                    <div class="relative overflow-hidden rounded-t-[1.75rem] bg-base-200">
+                                <article class="card h-full rounded-[1.75rem] border border-base-300/70 bg-base-100 shadow-md transition-all duration-200 hover:-translate-y-1 hover:shadow-xl">
+                                    <div class="relative w-full overflow-hidden rounded-t-[1.75rem] bg-base-200">
                                         @if ($cover)
                                             <img src="{{ $cover }}" alt="{{ $producto->nombre }}" class="h-56 w-full object-cover" />
                                         @else
-                                            <div class="flex h-56 w-full items-center justify-center bg-base-200 text-5xl font-black text-base-content/20">
-                                                {{ strtoupper(substr($producto->nombre, 0, 2)) }}
+                                            <div class="flex h-56 w-full flex-col items-center justify-center gap-3 bg-gradient-to-br from-base-200 via-base-100 to-primary/10 px-6 text-center">
+                                                <div class="flex size-24 items-center justify-center rounded-[1.75rem] border border-base-300/70 bg-base-100/80 text-4xl font-black text-base-content/30 shadow-sm">
+                                                    {{ strtoupper(substr($producto->nombre, 0, 2)) }}
+                                                </div>
+                                                <span class="badge badge-ghost bg-base-100/80 text-base-content/55">Sin imagen</span>
                                             </div>
                                         @endif
                                         <div class="absolute inset-x-0 top-0 flex items-center justify-between p-4">
-                                            <span class="badge badge-neutral badge-soft">{{ $producto->codigo_interno }}</span>
+                                            <span class="badge badge-neutral badge-soft max-w-[9rem] truncate">{{ $producto->codigo_interno }}</span>
                                             <span class="badge {{ $producto->activo ? 'badge-success badge-soft' : 'badge-ghost bg-base-100/80' }}">
                                                 {{ $producto->activo ? 'Activo' : 'Inactivo' }}
                                             </span>
@@ -143,12 +149,36 @@
                                             </div>
                                         </div>
                                     </div>
-                                </figure>
+                                </article>
                             </div>
                         @endforeach
                     </div>
                 @endif
             </div>
+
+            <div wire:loading.delay.grid wire:target="loadMore" class="grid gap-5 lg:grid-cols-2 2xl:grid-cols-3">
+                @foreach (range(1, 3) as $index)
+                    <div class="flex flex-col gap-4 rounded-[1.75rem] border border-base-300/70 bg-base-100 p-5 shadow-sm">
+                        <div class="skeleton h-40 w-full rounded-[1.25rem]"></div>
+                        <div class="skeleton h-5 w-40"></div>
+                        <div class="skeleton h-4 w-full"></div>
+                        <div class="skeleton h-4 w-2/3"></div>
+                    </div>
+                @endforeach
+            </div>
+
+            @if ($productos->hasMorePages())
+                <div class="flex justify-center pt-2" x-intersect="$wire.loadMore()">
+                    <button type="button" wire:click="loadMore" wire:loading.attr="disabled" wire:target="loadMore" class="btn btn-ghost rounded-2xl">
+                        <span wire:loading.remove wire:target="loadMore">Cargar mas productos</span>
+                        <span wire:loading wire:target="loadMore" class="loading loading-spinner loading-sm"></span>
+                    </button>
+                </div>
+            @else
+                <div class="pt-2 text-center text-xs text-base-content/45">
+                    {{ $productos->total() }} productos cargados
+                </div>
+            @endif
         </div>
     </section>
 

@@ -30,6 +30,7 @@ class DatabaseSeeder extends Seeder
             EstadosConteoInventarioSeeder::class,
             EstadosEquipoSeeder::class,
             MetodosPagoSeeder::class,
+            DashboardDemoDataSeeder::class,
         ]);
     }
 }

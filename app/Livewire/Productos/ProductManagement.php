@@ -36,7 +36,13 @@ class ProductManagement extends Component
 
     public function updatingSearch(): void
     {
+        $this->perPage = 12;
         $this->resetPage();
+    }
+
+    public function loadMore(): void
+    {
+        $this->perPage += 12;
     }
 
     public function delete(MediaStorageService $mediaStorage): void
@@ -71,10 +77,10 @@ class ProductManagement extends Component
         $baseQuery = Producto::query()
             ->with(['categoria', 'marca', 'imagenPrincipal'])
             ->when($this->search !== '', function ($query) {
-                $term = '%' . trim($this->search) . '%';
+                $term = '%'.trim($this->search).'%';
 
                 $query->where(function ($innerQuery) use ($term) {
-                        $innerQuery->where('codigo_interno', 'like', $term)
+                    $innerQuery->where('codigo_interno', 'like', $term)
                         ->orWhere('codigo_barras', 'like', $term)
                         ->orWhere('nombre', 'like', $term)
                         ->orWhere('color', 'like', $term);
