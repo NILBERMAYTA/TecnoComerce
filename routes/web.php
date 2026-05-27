@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\UserThemePreferenceController;
 use App\Models\Producto;
 use App\Models\User;
 use Illuminate\Support\Facades\Route;
@@ -10,6 +11,8 @@ Route::view('/', 'welcome')->name('home');
 Route::middleware('auth')->group(function () {
     Route::get('/dashboard', DashboardController::class)->name('dashboard');
     Route::view('/perfil', 'system.perfil')->name('perfil');
+    Route::get('/mi-configuracion', [UserThemePreferenceController::class, 'edit'])->name('usuario.configuracion');
+    Route::put('/mi-configuracion', [UserThemePreferenceController::class, 'update'])->name('usuario.configuracion.update');
 
     Route::middleware('role:Super Admin')->group(function () {
         Route::view('/usuarios', 'system.usuarios')->name('usuarios.index');

@@ -1,8 +1,11 @@
 import { BarcodeFormat, BrowserMultiFormatReader } from '@zxing/browser';
 
 const STORAGE_KEY = 'tecnova-theme';
+const THEME_MODE_STORAGE_KEY = 'tecnova-theme-mode';
 const SIDEBAR_STORAGE_KEY = 'tecnova-sidebar-expanded';
 const DEFAULT_THEME = 'tecnova';
+const INITIAL_THEME_ATTRIBUTE = 'data-initial-theme';
+const PERSISTED_THEME_ATTRIBUTE = 'data-theme-persisted';
 const AVATAR_INPUT_SELECTOR = 'input[data-avatar-input]';
 const BARCODE_INPUT_SELECTOR = 'input[data-barcode-input]';
 const BARCODE_TRIGGER_SELECTOR = '[data-barcode-scan-trigger]';
@@ -25,23 +28,87 @@ const APP_READY_ATTRIBUTE = 'data-app-initialized';
 const SPA_DISABLED_ATTRIBUTE = 'data-spa-disabled';
 
 const resolveTheme = () => {
+    const mode = resolveThemeMode();
+    const modeTheme = document.documentElement.getAttribute(mode === 'dark' ? 'data-dark-theme' : 'data-light-theme');
+    const serverTheme = document.documentElement.getAttribute(INITIAL_THEME_ATTRIBUTE);
+    const isPersistedTheme = document.documentElement.getAttribute(PERSISTED_THEME_ATTRIBUTE) === 'true';
+
+    if (isPersistedTheme && modeTheme) {
+        return modeTheme;
+    }
+
     const savedTheme = window.localStorage.getItem(STORAGE_KEY);
 
-    return savedTheme || DEFAULT_THEME;
+    return savedTheme || serverTheme || DEFAULT_THEME;
+};
+
+const resolveThemeMode = () => {
+    const savedMode = window.localStorage.getItem(THEME_MODE_STORAGE_KEY);
+
+    if (['light', 'dark'].includes(savedMode)) {
+        return savedMode;
+    }
+
+    return document.documentElement.getAttribute('data-theme-mode') === 'dark' ? 'dark' : 'light';
+};
+
+const applyThemeStyle = (mode) => {
+    const style = document.documentElement.getAttribute(mode === 'dark' ? 'data-dark-theme-style' : 'data-light-theme-style') || '';
+    const managedProperties = [
+        '--color-base-100',
+        '--color-base-200',
+        '--color-base-300',
+        '--color-base-content',
+        '--color-primary',
+        '--color-primary-content',
+        '--color-secondary',
+        '--color-secondary-content',
+        '--color-accent',
+        '--color-accent-content',
+        '--color-neutral',
+        '--color-neutral-content',
+        '--color-info',
+        '--color-info-content',
+        '--color-success',
+        '--color-success-content',
+        '--color-warning',
+        '--color-warning-content',
+        '--color-error',
+        '--color-error-content',
+        '--tecnova-font-family',
+        '--radius-selector',
+        '--radius-field',
+        '--radius-box',
+    ];
+
+    managedProperties.forEach((property) => document.documentElement.style.removeProperty(property));
+
+    style.split(';').forEach((declaration) => {
+        const [rawName, ...rawValue] = declaration.split(':');
+        const name = rawName?.trim();
+        const value = rawValue.join(':').trim();
+
+        if (name && value && managedProperties.includes(name)) {
+            document.documentElement.style.setProperty(name, value);
+        }
+    });
 };
 
 const applyTheme = (theme) => {
     const nextTheme = theme || DEFAULT_THEME;
+    const mode = resolveThemeMode();
 
     document.documentElement.setAttribute('data-theme', nextTheme);
+    document.documentElement.setAttribute('data-theme-mode', mode);
     window.localStorage.setItem(STORAGE_KEY, nextTheme);
+    applyThemeStyle(mode);
 
     document.querySelectorAll('.theme-controller').forEach((input) => {
         input.checked = input.value === nextTheme;
     });
 
     document.querySelectorAll('.theme-toggle').forEach((input) => {
-        input.checked = nextTheme === 'tecnova';
+        input.checked = mode === 'light';
     });
 };
 
@@ -500,7 +567,84 @@ const bindThemeControls = () => {
 
         input.setAttribute(APP_READY_ATTRIBUTE, 'true');
         input.addEventListener('change', (event) => {
-            applyTheme(event.target.checked ? 'tecnova' : 'business');
+            const mode = event.target.checked ? 'light' : 'dark';
+            const theme = document.documentElement.getAttribute(mode === 'dark' ? 'data-dark-theme' : 'data-light-theme') || DEFAULT_THEME;
+
+            window.localStorage.setItem(THEME_MODE_STORAGE_KEY, mode);
+            applyTheme(theme);
+        });
+    });
+};
+
+const bindColorInputs = () => {
+    document.querySelectorAll('[data-color-picker]').forEach((picker) => {
+        if (! (picker instanceof HTMLInputElement) || picker.hasAttribute(APP_READY_ATTRIBUTE)) {
+            return;
+        }
+
+        picker.setAttribute(APP_READY_ATTRIBUTE, 'true');
+        picker.addEventListener('input', () => {
+            const textInput = picker.closest('.join')?.querySelector('[data-color-text]');
+
+            if (textInput instanceof HTMLInputElement) {
+                textInput.value = picker.value;
+            }
+        });
+    });
+
+    document.querySelectorAll('[data-color-text]').forEach((textInput) => {
+        if (! (textInput instanceof HTMLInputElement) || textInput.hasAttribute(APP_READY_ATTRIBUTE)) {
+            return;
+        }
+
+        textInput.setAttribute(APP_READY_ATTRIBUTE, 'true');
+        textInput.addEventListener('input', () => {
+            if (! /^#[0-9A-Fa-f]{6}$/.test(textInput.value)) {
+                return;
+            }
+
+            const picker = textInput.closest('.join')?.querySelector('[data-color-picker]');
+
+            if (picker instanceof HTMLInputElement) {
+                picker.value = textInput.value;
+            }
+        });
+    });
+};
+
+const bindFontPreview = () => {
+    document.querySelectorAll('[data-font-select]').forEach((select) => {
+        if (! (select instanceof HTMLSelectElement) || select.hasAttribute(APP_READY_ATTRIBUTE)) {
+            return;
+        }
+
+        select.setAttribute(APP_READY_ATTRIBUTE, 'true');
+        select.addEventListener('change', () => {
+            const preview = select.closest('.card-body')?.querySelector('[data-font-preview]');
+
+            if (preview instanceof HTMLElement) {
+                preview.style.fontFamily = select.value || '';
+            }
+        });
+    });
+};
+
+const bindLogoPreview = () => {
+    document.querySelectorAll('[data-logo-input]').forEach((input) => {
+        if (! (input instanceof HTMLInputElement) || input.hasAttribute(APP_READY_ATTRIBUTE)) {
+            return;
+        }
+
+        input.setAttribute(APP_READY_ATTRIBUTE, 'true');
+        input.addEventListener('change', () => {
+            const file = input.files?.[0];
+            const preview = document.querySelector('[data-logo-preview]');
+
+            if (! file || ! (preview instanceof HTMLImageElement) || ! file.type.startsWith('image/')) {
+                return;
+            }
+
+            preview.src = URL.createObjectURL(file);
         });
     });
 };
@@ -548,6 +692,9 @@ const hydrateServerToasts = () => {
 
 const initializeApp = () => {
     bindThemeControls();
+    bindColorInputs();
+    bindFontPreview();
+    bindLogoPreview();
     bindSidebarToggle();
     bindBarcodeModals();
     hydrateServerToasts();

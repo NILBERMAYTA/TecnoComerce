@@ -1,3 +1,7 @@
+@php
+    $authLogoUrl = auth()->user()?->themePreference?->logo_url ?? asset('logo.png');
+@endphp
+
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}" data-theme="tecnova">
     <head>
@@ -11,7 +15,7 @@
 
         <main class="relative flex min-h-screen items-center justify-center overflow-hidden px-4 py-8">
             <img
-                src="{{ asset('logo.png') }}"
+                src="{{ $authLogoUrl }}"
                 alt=""
                 aria-hidden="true"
                 class="pointer-events-none absolute left-1/2 top-1/2 w-[min(110vw,56rem)] -translate-x-1/2 -translate-y-1/2 select-none opacity-40 blur-xl"
@@ -21,7 +25,7 @@
             <div class="card relative w-full max-w-sm border-0 bg-transparent text-white shadow-none">
                 <div class="card-body gap-5 p-6 sm:p-8">
                     <img
-                        src="{{ asset('logo.png') }}"
+                        src="{{ $authLogoUrl }}"
                         alt="TecnoComerce"
                         class="mx-auto mb-0 size-85 rounded-box object-contain drop-shadow-2xl"
                     >

@@ -11,6 +11,7 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Str;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Spatie\Permission\Traits\HasRoles;
 
 #[Fillable([
@@ -69,5 +70,10 @@ class User extends Authenticatable
     public function auditoriaEventos(): HasMany
     {
         return $this->hasMany(AuditoriaEvento::class, 'usuario_id');
+    }
+
+    public function themePreference(): HasOne
+    {
+        return $this->hasOne(UserThemePreference::class);
     }
 }

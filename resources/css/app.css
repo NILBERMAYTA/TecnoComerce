@@ -4,7 +4,7 @@
 @source "../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php";
 
 @plugin "daisyui" {
-    themes: tecnova --default, business --prefersdark;
+    themes: light, dark, cupcake, bumblebee, emerald, corporate, synthwave, retro, cyberpunk, valentine, halloween, garden, forest, aqua, lofi, pastel, fantasy, wireframe, black, luxury, dracula, cmyk, autumn, business --prefersdark, acid, lemonade, night, coffee, winter, dim, nord, sunset, caramellatte, abyss, silk, tecnova --default;
 }
 
 @plugin "daisyui/theme" {
@@ -48,6 +48,10 @@
 }
 
 @layer components {
+    body {
+        font-family: var(--tecnova-font-family, ui-sans-serif, system-ui, sans-serif);
+    }
+
     [data-theme="business"] .card,
     [data-theme="business"] .stats,
     [data-theme="business"] .navbar,

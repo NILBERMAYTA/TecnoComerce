@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Models\Producto;
 use App\Models\ProductoImagen;
 use App\Models\User;
+use App\Models\UserThemePreference;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Throwable;
@@ -46,6 +47,44 @@ class MediaStorageService
             'foto_perfil_nombre_original' => null,
             'foto_perfil_mime_type' => null,
             'foto_perfil_tamano_bytes' => null,
+        ])->save();
+    }
+
+    public function storeThemeLogo(UserThemePreference $preference, UploadedFile $file): UserThemePreference
+    {
+        $disk = config('media.disks.logos');
+        $directory = trim(config('media.directories.logos').'/'.$preference->user_id, '/');
+        $previousDisk = $preference->logo_disk;
+        $previousPath = $preference->logo_path;
+        $path = $file->store($directory, $disk);
+
+        if ($previousDisk && $previousPath && ($previousDisk !== $disk || $previousPath !== $path)) {
+            Storage::disk($previousDisk)->delete($previousPath);
+        }
+
+        $preference->forceFill([
+            'logo_path' => $path,
+            'logo_disk' => $disk,
+            'logo_original_name' => $file->getClientOriginalName(),
+            'logo_mime_type' => $file->getClientMimeType(),
+            'logo_size_bytes' => $file->getSize(),
+        ])->save();
+
+        return $preference->refresh();
+    }
+
+    public function deleteThemeLogo(UserThemePreference $preference): void
+    {
+        if ($preference->logo_disk && $preference->logo_path) {
+            Storage::disk($preference->logo_disk)->delete($preference->logo_path);
+        }
+
+        $preference->forceFill([
+            'logo_path' => null,
+            'logo_disk' => null,
+            'logo_original_name' => null,
+            'logo_mime_type' => null,
+            'logo_size_bytes' => null,
         ])->save();
     }
 

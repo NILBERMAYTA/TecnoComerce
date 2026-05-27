@@ -7,6 +7,18 @@
 
 @php
     $user = auth()->user();
+    $themePreference = $user->themePreference()->firstOrCreate([
+        'user_id' => $user->id,
+    ], [
+        'theme_name' => \App\Models\UserThemePreference::DEFAULT_THEME,
+    ]);
+    $themeMode = $themePreference->normalizeMode($themePreference->theme_mode);
+    $themeStyle = $themePreference->styleAttributeForMode($themeMode);
+    $lightThemeName = $themePreference->themeNameForMode('light');
+    $darkThemeName = $themePreference->themeNameForMode('dark');
+    $lightThemeStyle = $themePreference->styleAttributeForMode('light');
+    $darkThemeStyle = $themePreference->styleAttributeForMode('dark');
+    $appLogoUrl = $themePreference->logo_url;
     $userRoleNames = $user->getRoleNames()->implode(', ') ?: 'Sin rol';
     $userAvatarUrl = $user->foto_perfil_url;
     $userInitials = $user->initials();
@@ -123,7 +135,18 @@
 @endphp
 
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" data-theme="tecnova">
+<html
+    lang="{{ str_replace('_', '-', app()->getLocale()) }}"
+    data-theme="{{ $themePreference->themeNameForMode($themeMode) }}"
+    data-theme-mode="{{ $themeMode }}"
+    data-light-theme="{{ $lightThemeName }}"
+    data-dark-theme="{{ $darkThemeName }}"
+    data-light-theme-style="{{ $lightThemeStyle }}"
+    data-dark-theme-style="{{ $darkThemeStyle }}"
+    data-initial-theme="{{ $themePreference->themeNameForMode($themeMode) }}"
+    data-theme-persisted="true"
+    @if ($themeStyle) style="{{ $themeStyle }}" @endif
+>
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -266,6 +289,7 @@
                                             <span class="text-[0.7rem] font-normal normal-case tracking-normal text-base-content/50" data-user-role-names>{{ $userRoleNames }}</span>
                                         </li>
                                         <li><a href="{{ route('perfil') }}" wire:navigate>Mi perfil</a></li>
+                                        <li><a href="{{ route('usuario.configuracion') }}" wire:navigate>Configuracion</a></li>
                                         <li>
                                             <form method="POST" action="{{ route('logout') }}">
                                                 @csrf
@@ -300,11 +324,11 @@
                         <div class="border-b border-white/8 px-4 py-4">
                             <div class="flex items-center justify-center gap-3">
                                 <div class="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-white/5 p-2 is-drawer-open:hidden">
-                                    <img src="{{ asset('logo.png') }}" alt="TecNova" class="h-full w-full object-contain" />
+                                    <img src="{{ $appLogoUrl }}" alt="TecNova" class="h-full w-full object-contain" />
                                 </div>
 
                                 <div class="is-drawer-close:hidden flex w-full justify-center">
-                                    <img src="{{ asset('logo.png') }}" alt="TecNova" class="h-28 w-auto max-w-full object-contain" />
+                                    <img src="{{ $appLogoUrl }}" alt="TecNova" class="h-28 w-auto max-w-full object-contain" />
                                 </div>
                             </div>
                         </div>
